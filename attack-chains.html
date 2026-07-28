@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attack Chains — THREAT</title>
+<meta name="description" content="How real intrusions pivot from one technique to the next — five documented attack-chain scenarios mapped step by step.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+<nav class="topnav">
+  <div class="wrap bar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/insimplo.png" alt="Company logo">
+
+      <span class="dots"><span></span><span></span><span></span></span>
+      <b>THREAT</b><span class="text-muted">//</span><span>INTEL</span>
+    </div> 
+    <button class="theme-toggle" aria-label="toggle light/dark theme">☀ Light</button>
+    <button class="navtoggle" aria-label="menu">☰ MENU</button>
+    <div class="navlinks">
+      <a href="index.html"><span class="idx">00</span>Home</a>
+      <a href="attacks.html"><span class="idx">01</span>Attacks</a>
+      <a href="attack-chains.html"><span class="idx">02</span>Chains</a>
+      <a href="protection.html"><span class="idx">03</span>Defense</a>
+      <a href="examples.html"><span class="idx">04</span>Case Files</a>
+      <a href="summary.html"><span class="idx">05</span>Findings</a>
+    </div>
+  </div>
+</nav>
+
+<header style="padding:70px 0 20px;">
+  <div class="wrap">
+    <div class="eyebrow red">Dossier 01.5</div>
+    <h1 style="font-size:clamp(2rem,4vw,3rem);">Attack Chains</h1>
+    <p class="lede" style="margin-top:18px;">No real intrusion is a single technique — it's a sequence. An attacker
+    rarely goes straight for the goal; they establish a foothold with one technique, then pivot to the next to
+    escalate, move laterally, and finally act on their objective. This is the logic behind frameworks like the
+    Cyber Kill Chain and MITRE ATT&amp;CK's tactic ordering (Reconnaissance → Initial Access → Execution →
+    Persistence → Privilege Escalation → Lateral Movement → Collection → Exfiltration → Impact). Below are five
+    realistic chains built entirely from the case files in this dossier — click any step to open its full profile.</p>
+  </div>
+</header>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+
+    <div class="chain-card">
+      <div class="chain-head">
+        <div class="idx">CHAIN-01</div>
+        <h3>Network position → stolen session</h3>
+        <p>The attacker never touches a password. Instead, they forge their way onto the network path, quietly
+        listen in, then steal an already-authenticated session.</p>
+      </div>
+      <div class="chain-flow">
+        <a class="chain-step" href="attacks.html#ip-spoofing"><span class="tactic">Defense Evasion</span><span class="name">IP Spoofing</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#mitm"><span class="tactic">Collection</span><span class="name">Man-in-the-Middle</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#session-hijacking"><span class="tactic">Credential Access</span><span class="name">Session Hijacking</span></a>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step end"><span class="tactic">Impact</span><span class="name">Account Takeover</span></div>
+      </div>
+      <div class="chain-note"><b>Break the chain:</b> ingress/egress filtering stops the spoofed packets at step one — every later step becomes unreachable.</div>
+    </div>
+
+    <div class="chain-card">
+      <div class="chain-head">
+        <div class="idx">CHAIN-02</div>
+        <h3>One click → total encryption</h3>
+        <p>The most common path to a ransomware incident doesn't start with ransomware — it starts with a
+        convincing email and a file the victim was never suspicious of.</p>
+      </div>
+      <div class="chain-flow">
+        <a class="chain-step" href="attacks.html#phishing"><span class="tactic">Initial Access</span><span class="name">Phishing</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#trojan"><span class="tactic">Execution</span><span class="name">Trojan Horse</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#rootkit"><span class="tactic">Persistence</span><span class="name">Rootkit</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#ransomware"><span class="tactic">Impact</span><span class="name">Ransomware</span></a>
+      </div>
+      <div class="chain-note"><b>Break the chain:</b> MFA and attachment sandboxing stop step one; application allow-listing stops step two even if the email gets through.</div>
+    </div>
+
+    <div class="chain-card">
+      <div class="chain-head">
+        <div class="idx">CHAIN-03</div>
+        <h3>A phone call → an insider-level breach</h3>
+        <p>No malware required. The attacker talks their way to information, harvests real credentials, and ends
+        up with access that looks completely legitimate.</p>
+      </div>
+      <div class="chain-flow">
+        <a class="chain-step" href="attacks.html#social"><span class="tactic">Reconnaissance</span><span class="name">Social Engineering</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#spyware"><span class="tactic">Collection</span><span class="name">Spyware &amp; Keyloggers</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#bruteforce"><span class="tactic">Credential Access</span><span class="name">Credential Stuffing</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#insider"><span class="tactic">Persistence</span><span class="name">Insider-style Access</span></a>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step end"><span class="tactic">Exfiltration</span><span class="name">Data Theft</span></div>
+      </div>
+      <div class="chain-note"><b>Break the chain:</b> mandatory callback verification stops step one before any technical foothold exists.</div>
+    </div>
+
+    <div class="chain-card">
+      <div class="chain-head">
+        <div class="idx">CHAIN-04</div>
+        <h3>A trusted update → a rented botnet</h3>
+        <p>The victim did everything right — they installed the official update. The compromise happened
+        upstream, before the update ever reached them.</p>
+      </div>
+      <div class="chain-flow">
+        <a class="chain-step" href="attacks.html#supply-chain"><span class="tactic">Initial Access</span><span class="name">Supply Chain Attack</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#trojan"><span class="tactic">Execution</span><span class="name">Backdoored Payload</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#botnet"><span class="tactic">Command &amp; Control</span><span class="name">Botnet Enrollment</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#ddos"><span class="tactic">Impact</span><span class="name">DDoS Participation</span></a>
+      </div>
+      <div class="chain-note"><b>Break the chain:</b> SBOM tracking and code-signing verification are the only controls that catch step one — everything downstream trusts it by default.</div>
+    </div>
+
+    <div class="chain-card">
+      <div class="chain-head">
+        <div class="idx">CHAIN-05</div>
+        <h3>A normal visit to a familiar site → account takeover</h3>
+        <p>The victim didn't click anything suspicious — the site itself was the trap, compromised in advance and
+        waiting for exactly this kind of visitor.</p>
+      </div>
+      <div class="chain-flow">
+        <a class="chain-step" href="attacks.html#watering-hole"><span class="tactic">Initial Access</span><span class="name">Watering Hole</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#malware-zeroday"><span class="tactic">Execution</span><span class="name">Drive-by Exploit</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#spyware"><span class="tactic">Collection</span><span class="name">Spyware &amp; Keyloggers</span></a>
+        <div class="chain-arrow">→</div>
+        <a class="chain-step" href="attacks.html#session-hijacking"><span class="tactic">Credential Access</span><span class="name">Session Hijacking</span></a>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step end"><span class="tactic">Impact</span><span class="name">Account Takeover</span></div>
+      </div>
+      <div class="chain-note"><b>Break the chain:</b> browser isolation and patched browsers remove the drive-by exploit surface at step two, before anything can be collected.</div>
+    </div>
+
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="term">
+      <div class="term-bar"><span class="dots"><span></span><span></span><span></span></span> why_chains_matter.md</div>
+      <div class="term-body">
+        <h3 class="text-green" style="margin-bottom:14px;">Why this view matters</h3>
+        <p style="color:var(--muted); font-size:.94rem;">
+          Looking at attacks one by one is useful for understanding each technique — but real defense happens at
+          the <b class="text-cyan">weakest link in the chain</b>, not necessarily at the final, most damaging step.
+          Every chain above can be broken early, cheaply, and before the attacker ever reaches ransomware,
+          exfiltration, or takeover. That's the whole point of defense in depth: you don't need to stop every
+          technique — you need to break the chain once.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="mono">THREAT//INTEL — educational cybersecurity awareness dossier</div>
+    <a class="btn ghost" href="protection.html">See the full defense strategy →</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

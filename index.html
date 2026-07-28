@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THREAT — Inside the Anatomy of a Cyberattack</title>
+<meta name="description" content="An interactive threat-intelligence dossier: how the most common cyberattacks work, how to spot them, and how to stop them.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+<nav class="topnav">
+  <div class="wrap bar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/insimplo.png" alt="Company logo">
+      <span class="dots"><span></span><span></span><span></span></span>
+      <b>THREAT</b><span class="text-muted">//</span><span>INTEL</span>
+    </div>
+    <button class="theme-toggle" aria-label="toggle light/dark theme">☀ Light</button>
+    <button class="navtoggle" aria-label="menu">☰ MENU</button>
+    <div class="navlinks">
+      <a href="index.html"><span class="idx">00</span>Home</a>
+      <a href="attacks.html"><span class="idx">01</span>Attacks</a>
+      <a href="attack-chains.html"><span class="idx">02</span>Chains</a>
+      <a href="protection.html"><span class="idx">03</span>Defense</a>
+      <a href="examples.html"><span class="idx">04</span>Case Files</a>
+      <a href="summary.html"><span class="idx">05</span>Findings</a>
+    </div>
+  </div>
+</nav>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>INTRUSION ATTEMPT <b>BLOCKED</b> — vector: phishing</span>
+    <span>ANOMALY DETECTED — <b>unusual login</b> from new region</span>
+    <span class="ok">PATCH DEPLOYED <b style="color:var(--green)">✓</b> — CVE mitigated</span>
+    <span>BRUTE FORCE — <b>412</b> attempts / 60s on auth endpoint</span>
+    <span>DATA EXFIL ATTEMPT <b>FLAGGED</b> — outbound anomaly</span>
+    <span class="ok">BACKUP VERIFIED <b style="color:var(--green)">✓</b> — offline copy intact</span>
+    <span>C2 BEACON <b>DETECTED</b> — endpoint isolated</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="boot mono" data-boot='["> booting threat_intel.sys …","> loading attack_vectors.db … 6 categories / 22 case files","> ready."]'></div>
+      <div class="eyebrow red">Offensive &amp; Defensive Research Dossier</div>
+      <h1><span class="glitch" data-text="DECODE THE">DECODE THE</span><br>ATTACK</h1>
+      <p class="lede" style="margin-top:20px;">
+        A field guide to how real intrusions actually happen — written like a case file, not a brochure.
+        Twenty-two attack techniques, dissected step by step, with original diagrams, real incidents, and the
+        defenses that actually hold up.
+      </p>
+      <div class="type-line">
+        <span class="mono">&gt;</span> <span data-type='["cross-referencing CVE index …","mapping attacker behavior to defense …","compiling case files 01 → 22 …"]'></span><span class="caret"></span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="attacks.html">Open the case files →</a>
+        <a class="btn alt" href="summary.html">Read the findings</a>
+      </div>
+
+      <div class="hero-stats">
+        <div><span class="num">22</span><span class="lbl">Attack techniques catalogued</span></div>
+        <div><span class="num">06</span><span class="lbl">Threat categories</span></div>
+        <div><span class="num">04</span><span class="lbl">Real-world incidents</span></div>
+        <div><span class="num">20+</span><span class="lbl">Defensive controls mapped</span></div>
+      </div>
+    </div>
+
+    <div class="hex-shield hero-shield" aria-hidden="true">
+      <div class="pulse"></div>
+      <div class="ring r1"><svg viewBox="0 0 100 100"><polygon points="94,50 72,88.1 28,88.1 6,50 28,11.9 72,11.9" style="fill:none;stroke:var(--red);stroke-width:1"/></svg></div>
+      <div class="ring r2"><svg viewBox="0 0 100 100"><polygon points="94,50 72,88.1 28,88.1 6,50 28,11.9 72,11.9" style="fill:none;stroke:var(--cyan);stroke-width:1.1" transform="rotate(30 50 50)"/></svg></div>
+      <div class="ring r3"><svg viewBox="0 0 100 100"><polygon points="94,50 72,88.1 28,88.1 6,50 28,11.9 72,11.9" style="fill:none;stroke:var(--green);stroke-width:1.3"/></svg></div>
+      <div class="core">
+        <svg viewBox="0 0 100 100">
+          <path d="M50 6 L88 20 L88 52 Q88 82 50 96 Q12 82 12 52 L12 20 Z" style="fill:rgba(43,255,140,.08);stroke:var(--green);stroke-width:2.4"/>
+          <rect x="38" y="46" width="24" height="20" rx="2" style="fill:none;stroke:var(--green);stroke-width:2.4"/>
+          <path d="M42 46 V38 a8 8 0 0 1 16 0 V46" style="fill:none;stroke:var(--green);stroke-width:2.4"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Why this dossier exists</div>
+        <h2>Know the attack before you build the defense</h2>
+      </div>
+      <p class="lede">Most breaches don't come from exotic zero-days — they come from predictable human
+      reflexes and neglected configuration. This dossier documents the techniques as they actually run in
+      the wild, not as movie plots.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="term">
+        <div class="term-bar"><span class="dots"><span></span><span></span><span></span></span> objective.md</div>
+        <div class="term-body">
+          <h3 class="text-green" style="margin-bottom:14px;">Dossier objective</h3>
+          <ul class="tip-list">
+            <li>Map the most frequent cyberattacks by category</li>
+            <li>Break down exactly how each one executes, stage by stage</li>
+            <li>Document the protection and mitigation methods that work</li>
+            <li>Illustrate with original diagrams and real, documented incidents</li>
+            <li>Close with a synthesis of the key findings you should act on</li>
+          </ul>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-bar"><span class="dots"><span></span><span></span><span></span></span> methodology.md</div>
+        <div class="term-body">
+          <h3 class="text-green" style="margin-bottom:14px;">Methodology</h3>
+          <p style="color:var(--muted); font-size:.94rem;">
+            Every attack family is treated as a case file: definition, execution chain, an original diagram,
+            a documented example, then countermeasures. Each case file is also mapped to its official
+            <b class="text-cyan">MITRE ATT&amp;CK®</b> technique ID — the reference framework real SOC analysts
+            use to classify adversary behavior. Incidents referenced are widely reported public cases, used
+            strictly for educational purposes.
+          </p>
+          <div style="margin-top:18px;">
+            <span class="badge">Defensive research</span>
+            <span class="badge">MITRE ATT&amp;CK mapped</span>
+            <span class="badge">Security awareness</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow red">Case files 01 → 22</div>
+        <h2>Threat categories</h2>
+      </div>
+      <a class="btn ghost" href="attacks.html">Browse all case files →</a>
+    </div>
+
+    <div class="case-grid">
+      <a class="case" href="attacks.html#human">
+        <span class="sev sev-high">High</span>
+        <div class="case-visual"><canvas data-rain="rgba(255,33,69,.85)" data-density="0.3"></canvas></div>
+        <div class="case-body"><span class="idx">CATEGORY A</span><h3>Human Exploitation</h3><p>Phishing &amp; social engineering — the attacker targets the person, not the system.</p></div>
+      </a>
+      <a class="case" href="attacks.html#malware">
+        <span class="sev sev-critical">Critical</span>
+        <div class="case-visual"><canvas data-rain="rgba(43,255,140,.85)" data-density="0.4"></canvas></div>
+        <div class="case-body"><span class="idx">CATEGORY B</span><h3>Malicious Software</h3><p>Viruses, worms, trojans, rootkits, spyware, botnets &amp; ransomware — 9 case files.</p></div>
+      </a>
+      <a class="case" href="attacks.html#network">
+        <span class="sev sev-high">High</span>
+        <div class="case-visual"><canvas data-rain="rgba(33,224,255,.85)" data-density="0.32"></canvas></div>
+        <div class="case-body"><span class="idx">CATEGORY C</span><h3>Network Layer</h3><p>DDoS, MITM, IP/DNS spoofing &amp; session hijacking — 5 case files.</p></div>
+      </a>
+      <a class="case" href="attacks.html#application">
+        <span class="sev sev-critical">Critical</span>
+        <div class="case-visual"><canvas data-rain="rgba(155,123,255,.85)" data-density="0.34"></canvas></div>
+        <div class="case-body"><span class="idx">CATEGORY D</span><h3>Application Layer</h3><p>SQL injection &amp; cross-site scripting — exploiting how software trusts input.</p></div>
+      </a>
+      <a class="case" href="attacks.html#identity">
+        <span class="sev sev-medium">Medium</span>
+        <div class="case-visual"><canvas data-rain="rgba(255,176,32,.85)" data-density="0.3"></canvas></div>
+        <div class="case-body"><span class="idx">CATEGORY E</span><h3>Identity &amp; Access</h3><p>Credential attacks &amp; insider threat — when the "user" isn't who you think.</p></div>
+      </a>
+      <a class="case" href="attacks.html#supplychain">
+        <span class="sev sev-critical">Critical</span>
+        <div class="case-visual"><canvas data-rain="rgba(255,90,153,.85)" data-density="0.3"></canvas></div>
+        <div class="case-body"><span class="idx">CATEGORY F</span><h3>Supply Chain &amp; Emerging</h3><p>Compromising a trusted vendor or site instead of the target directly.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Illustrative telemetry</div>
+        <h2>Threat Dashboard</h2>
+      </div>
+      <p class="lede">A mock command-center view — the kind of readout a SOC analyst watches. Numbers here are
+      simulated for demonstration, not live feed data.</p>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-panel">
+        <div class="dash-label">Threat Level <span class="live">Simulated</span></div>
+        <div class="gauge-wrap">
+          <canvas data-gauge="0.68" data-gauge-color="#ff2145"></canvas>
+          <div class="gauge-readout"><div class="val text-red">68%</div><div class="tag">Elevated</div></div>
+        </div>
+        <div class="dash-stat-row"><span>Baseline</span><b>42%</b></div>
+      </div>
+
+      <div class="dash-panel">
+        <div class="dash-label">Defense Readiness <span class="live">Simulated</span></div>
+        <div class="gauge-wrap">
+          <canvas data-gauge="0.82" data-gauge-color="#2bff8c"></canvas>
+          <div class="gauge-readout"><div class="val text-green">82%</div><div class="tag">Strong</div></div>
+        </div>
+        <div class="dash-stat-row"><span>Controls mapped</span><b>20+</b></div>
+      </div>
+
+      <div class="dash-panel">
+        <div class="dash-label">7-Day Detection Trend <span class="live">Simulated</span></div>
+        <div class="spark-wrap"><canvas data-spark="12,18,15,22,19,27,24,31" data-spark-color="#21e0ff"></canvas></div>
+        <ul class="activity-list">
+          <li><b>Phishing</b><span class="bar"><span style="width:78%"></span></span></li>
+          <li><b>Brute force</b><span class="bar"><span style="width:54%"></span></span></li>
+          <li><b>Malware</b><span class="bar"><span style="width:41%"></span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow red">Watch &amp; learn</div>
+        <h2>Active Briefings</h2>
+      </div>
+      <p class="lede">Each case file has a video-explainer slot ready for your own walkthrough footage.</p>
+    </div>
+
+    <div class="briefing-row">
+      <a class="briefing-card" href="attacks.html#phishing">
+        <div class="frame"><canvas data-rain="rgba(255,33,69,.8)" data-density="0.3"></canvas><span class="cat">Human</span><div class="play"><span>▶</span></div></div>
+        <div class="meta"><h4>Phishing</h4><p>04:12 · Case 01</p></div>
+      </a>
+      <a class="briefing-card" href="attacks.html#ransomware">
+        <div class="frame"><canvas data-rain="rgba(43,255,140,.8)" data-density="0.4"></canvas><span class="cat">Malware</span><div class="play"><span>▶</span></div></div>
+        <div class="meta"><h4>Ransomware</h4><p>05:02 · Case 03</p></div>
+      </a>
+      <a class="briefing-card" href="attacks.html#ddos">
+        <div class="frame"><canvas data-rain="rgba(33,224,255,.8)" data-density="0.3"></canvas><span class="cat">Network</span><div class="play"><span>▶</span></div></div>
+        <div class="meta"><h4>DDoS</h4><p>03:55 · Case 05</p></div>
+      </a>
+      <a class="briefing-card" href="attacks.html#sqli">
+        <div class="frame"><canvas data-rain="rgba(155,123,255,.8)" data-density="0.32"></canvas><span class="cat">Application</span><div class="play"><span>▶</span></div></div>
+        <div class="meta"><h4>SQL Injection</h4><p>04:30 · Case 07</p></div>
+      </a>
+      <a class="briefing-card" href="attacks.html#bruteforce">
+        <div class="frame"><canvas data-rain="rgba(255,176,32,.8)" data-density="0.3"></canvas><span class="cat">Identity</span><div class="play"><span>▶</span></div></div>
+        <div class="meta"><h4>Credential Attacks</h4><p>03:15 · Case 09</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">From worms to AI-era defense</div>
+        <h2>Threat Evolution Timeline</h2>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="yr">1988</div>
+        <h4>The Morris Worm</h4>
+        <p>One of the first self-propagating programs to spread across the early internet, exploiting
+        Unix vulnerabilities — an accidental proof that a single script could take down thousands of machines.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">2000</div>
+        <h4>ILOVEYOU</h4>
+        <p>A social-engineering email worm that spread globally in hours, showing how far a single convincing
+        subject line could travel before any technical defense caught up.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">2010</div>
+        <h4>Stuxnet</h4>
+        <p>A highly targeted worm aimed at industrial control systems — the moment cyberattacks were shown
+        capable of causing physical, real-world damage.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">2017</div>
+        <h4>WannaCry &amp; NotPetya</h4>
+        <p>Ransomware went global and self-propagating, turning an unpatched file-sharing flaw into a
+        worldwide outage across hospitals, logistics, and manufacturing.</p>
+      </div>
+      <div class="tl-item now">
+        <div class="yr">Today</div>
+        <h4>Adaptive, AI-assisted defense</h4>
+        <p>Behavioral detection, zero-trust access, and automated response are now standard expectations —
+        because attackers automated first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="mono">THREAT//INTEL — educational cybersecurity awareness dossier</div>
+    <div class="mono">For learning purposes only · Updated 2026</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Files — THREAT</title>
+<meta name="description" content="Ten cyberattack techniques across five categories, broken down step by step with original diagrams and countermeasures.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+<nav class="topnav">
+  <div class="wrap bar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/insimplo.png" alt="Company logo">
+
+      <span class="dots"><span></span><span></span><span></span></span>
+      <b>THREAT</b><span class="text-muted">//</span><span>INTEL</span>
+    </div>
+    <button class="theme-toggle" aria-label="toggle light/dark theme">☀ Light</button>
+    <button class="navtoggle" aria-label="menu">☰ MENU</button>
+    <div class="navlinks">
+      <a href="index.html"><span class="idx">00</span>Home</a>
+      <a href="attacks.html"><span class="idx">01</span>Attacks</a>
+      <a href="attack-chains.html"><span class="idx">02</span>Chains</a>
+      <a href="protection.html"><span class="idx">03</span>Defense</a>
+      <a href="examples.html"><span class="idx">04</span>Case Files</a>
+      <a href="summary.html"><span class="idx">05</span>Findings</a>
+    </div>
+  </div>
+</nav>
+
+<header style="padding:70px 0 20px;">
+  <div class="wrap">
+    <div class="eyebrow red">Dossier 01</div>
+    <h1 style="font-size:clamp(2rem,4vw,3rem);">The Attack Catalogue</h1>
+    <p class="lede" style="margin-top:18px;">Twenty-two techniques across six categories — organized by where they
+    strike: the person, the code, the network, the application, the access itself, or the supply chain behind it all.
+    Every entry follows the same structure: definition → execution chain → diagram → explainer → countermeasures.</p>
+  </div>
+</header>
+
+<section style="padding-top:20px;">
+  <div class="wrap">
+    <div class="filter-bar" role="tablist" aria-label="jump to category">
+      <button onclick="location.hash='human'">A · Human Exploitation</button>
+      <button onclick="location.hash='malware'">B · Malicious Software</button>
+      <button onclick="location.hash='network'">C · Network Layer</button>
+      <button onclick="location.hash='application'">D · Application Layer</button>
+      <button onclick="location.hash='identity'">E · Identity &amp; Access</button>
+      <button onclick="location.hash='supplychain'">F · Supply Chain &amp; Emerging</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= -->
+<!-- CATEGORY A — HUMAN EXPLOITATION                          -->
+<!-- ======================================================= -->
+<section id="human" class="cat-block" style="padding-top:0;">
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="num">A</span>
+      <div><h2>Human Exploitation</h2><p>The attacker targets the person answering the phone or reading the inbox — not a line of code.</p></div>
+    </div>
+
+    <!-- CASE 01 — PHISHING -->
+    <article class="attack" id="phishing" style="border-top:none; padding-top:0;">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(255,33,69,.9)" data-density="0.34"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 7 10-7"/></svg>CASE-01 / Human Exploitation</span><h2 style="font-size:1.8rem;">Phishing &amp; Spear Phishing</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-high" style="position:static;">Frequency: High</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1566/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1566</span> &middot; Phishing</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">Phishing impersonates a trusted entity — a bank, an HR
+          department, a supplier — to trick the target into revealing credentials, clicking a poisoned link,
+          or opening a malicious attachment. <b>Spear phishing</b> personalizes the lure with real details about
+          one specific target, which sharply increases the success rate.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Reconnaissance</b> — the attacker gathers public information (LinkedIn, company site, social media).</li>
+            <li><b>Lure construction</b> — a fake email or cloned site is built to mimic a legitimate source.</li>
+            <li><b>Targeted delivery</b> — the message manufactures urgency or trust ("unpaid invoice", "reset your password").</li>
+            <li><b>Target action</b> — the victim clicks the link, enters credentials, or opens the attachment.</li>
+            <li><b>Exploitation</b> — the attacker harvests the credentials or deploys an initial foothold.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> a slightly altered domain name (e.g. "micros0ft-support.com"),
+          manufactured time pressure, or a sender address that doesn't match the organization's real domain.</div>
+
+          <h3 style="margin:30px 0 6px;" class="text-green">Four flavors of phishing</h3>
+          <ul class="tip-list">
+            <li><b>Deceptive phishing</b> — the same generic lure blasted to thousands of addresses at once, betting on volume rather than precision.</li>
+            <li><b>Spear phishing</b> — light research on one target (employer, habits, a recent order) makes the lure personally believable.</li>
+            <li><b>Whaling</b> — spear phishing aimed specifically at executives, where the payoff justifies far more preparation.</li>
+            <li><b>Pharming</b> — a look-alike domain (e.g. "gogle.com") banks on a mistyped URL rather than a clicked link at all.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+              <rect x="10" y="20" width="140" height="54" style="fill:none;stroke:var(--red);stroke-width:1.4"/>
+              <text x="80" y="42" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:11px">Attacker</text>
+              <text x="80" y="58" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:9px">builds the lure</text>
+              <line x1="150" y1="47" x2="205" y2="47" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#ar1)"/>
+              <rect x="210" y="20" width="150" height="54" style="fill:none;stroke:var(--green);stroke-width:1.4"/>
+              <text x="285" y="42" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:11px">Cloned email / site</text>
+              <text x="285" y="58" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:9px">impersonates trust</text>
+              <line x1="285" y1="74" x2="285" y2="118" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#ar1)"/>
+              <rect x="210" y="122" width="150" height="54" style="fill:none;stroke:var(--violet);stroke-width:1.4"/>
+              <text x="285" y="144" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:11px">Target</text>
+              <text x="285" y="160" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:9px">clicks / submits</text>
+              <line x1="285" y1="176" x2="285" y2="220" style="stroke:var(--red);stroke-width:1.2" marker-end="url(#ar1)"/>
+              <rect x="200" y="224" width="170" height="54" style="fill:none;stroke:var(--red);stroke-width:1.4"/>
+              <text x="285" y="246" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:11px">Credentials stolen</text>
+              <text x="285" y="262" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:9px">→ account compromised</text>
+            </svg>
+          </div>
+          <p class="diagram-cap">FIG. 01 — Execution chain of a phishing attack.</p>
+
+          <div class="video-slot" data-video="videos/explainer_phishing.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(255,33,69,.7)" data-density="0.28"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_phishing.mp4</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Multi-factor authentication (MFA) on every sensitive account</li>
+            <li>Anti-phishing filtering with SPF / DKIM / DMARC email verification</li>
+            <li>Regular training so people recognize the warning signs</li>
+            <li>Always verify the sender's domain before acting on a request</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Grab three recent emails from your own inbox. For each, check the actual sender domain, hover — don't click — every link to see its real destination, and decide which phishing type (deceptive, spear, whaling, or pharming) it would fall under.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 02 — SOCIAL ENGINEERING -->
+    <article class="attack" id="social">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(255,33,69,.7)" data-density="0.28"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M3 20c0-4 3-6 5-6s5 2 5 6"/><path d="M15 6h6v5h-3l-2 2v-2h-1z"/></svg>CASE-02 / Human Exploitation</span><h2 style="font-size:1.8rem;">Social Engineering</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-medium" style="position:static;">Frequency: Medium</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1598/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1598</span> &middot; Phishing for Information</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">Social engineering exploits trust, authority, or urgency to make
+          a person bypass security procedures themselves — no technical flaw required. Phishing is one form; others
+          include fraudulent phone calls (vishing) and physical impersonation (tailgating into a building).</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>OSINT gathering</b> — research on the organization and its employees.</li>
+            <li><b>Pretext construction</b> — a believable scenario (technician, new hire, vendor).</li>
+            <li><b>Contact</b> — a call, email, or physical approach that leans on authority or urgency.</li>
+            <li><b>The ask</b> — a request for information, access, or a small action (open a door, click a link).</li>
+            <li><b>Exploitation</b> — the obtained access or information feeds a larger intrusion.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> an unusual request framed as urgent, a caller who refuses
+          normal verification, pressure to act "before the call ends".</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 520 240" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="ar6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+              <g style="font-family:'IBM Plex Mono';font-size:10px;fill:var(--text)">
+                <rect x="20" y="20" width="150" height="44" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+                <text x="95" y="46" text-anchor="middle">OSINT research</text>
+                <line x1="95" y1="64" x2="95" y2="96" style="stroke:var(--green)" marker-end="url(#ar6)"/>
+                <rect x="20" y="100" width="150" height="44" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+                <text x="95" y="126" text-anchor="middle">Pretext built</text>
+                <line x1="170" y1="122" x2="210" y2="122" style="stroke:var(--green)" marker-end="url(#ar6)"/>
+                <rect x="215" y="100" width="150" height="44" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+                <text x="290" y="126" text-anchor="middle">Contact / pressure</text>
+                <line x1="365" y1="122" x2="405" y2="122" style="stroke:var(--red)" marker-end="url(#ar6)"/>
+                <rect x="410" y="100" width="95" height="44" style="fill:none;stroke:var(--red);stroke-width:1.4"/>
+                <text x="457" y="120" text-anchor="middle" style="font-size:9px">Target</text>
+                <text x="457" y="134" text-anchor="middle" style="font-size:8px;fill:var(--muted)">complies</text>
+                <line x1="457" y1="144" x2="457" y2="180" style="stroke:var(--red)" marker-end="url(#ar6)"/>
+                <rect x="330" y="184" width="175" height="40" style="fill:none;stroke:var(--red);stroke-width:1.4"/>
+                <text x="417" y="208" text-anchor="middle" style="font-size:9px;fill:var(--red)">Access or data obtained</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-cap">FIG. 02 — Trust is weaponized into an intrusion vector.</p>
+
+          <div class="video-slot" data-video="videos/explainer_social_engineering.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(255,33,69,.6)" data-density="0.26"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_social_engineering.mp4</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Mandatory identity-verification procedures, even under pressure</li>
+            <li>Regular training and internal phishing/vishing simulations</li>
+            <li>A culture where saying no to an unusual request is safe and expected</li>
+            <li>Fast, blame-free channels to report suspicious contact</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Role-play a vishing call with a classmate: one plays "IT support" asking to reset a password, the other practices the verification questions a real employee should ask before complying. Debrief what made the pretext convincing.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================================================= -->
+<!-- CATEGORY B — MALICIOUS SOFTWARE                          -->
+<!-- ======================================================= -->
+<section id="malware" class="cat-block" style="padding-top:0;">
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="num">B</span>
+      <div><h2>Malicious Software</h2><p>Code written to run on the attacker's behalf, once it's inside.</p></div>
+    </div>
+
+    <!-- CASE 03 — RANSOMWARE -->
+    <article class="attack" id="ransomware" style="border-top:none; padding-top:0;">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(43,255,140,.9)" data-density="0.42"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>CASE-03 / Malicious Software</span><h2 style="font-size:1.8rem;">Ransomware</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-critical" style="position:static;">Frequency: Critical</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1486/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1486</span> &middot; Data Encrypted for Impact</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">Ransomware encrypts a victim's files — or an entire network —
+          then demands payment, usually in cryptocurrency, for the decryption key. Modern variants add
+          <b>double extortion</b>: data is also exfiltrated and threatened with public release.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Initial access</b> — via phishing, stolen credentials, or an exposed, poorly secured service (RDP).</li>
+            <li><b>Privilege escalation</b> — the attacker gains administrator rights on the machine.</li>
+            <li><b>Lateral movement</b> — spreading to other workstations and servers on the network.</li>
+            <li><b>Exfiltration</b> — sensitive data is copied to an external server (double extortion).</li>
+            <li><b>Encryption</b> — files are mass-encrypted and a ransom note is dropped.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> abnormal disk activity, backups or antivirus suddenly
+          disabled, files renamed with an unfamiliar extension.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+              <g style="font-family:'IBM Plex Mono';font-size:10px">
+                <rect x="10" y="16" width="115" height="44" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+                <text x="67" y="42" text-anchor="middle" style="fill:var(--text)">Initial access</text>
+                <line x1="125" y1="38" x2="165" y2="38" style="stroke:var(--green)" marker-end="url(#ar2)"/>
+                <rect x="170" y="16" width="130" height="44" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+                <text x="235" y="42" text-anchor="middle" style="fill:var(--text)">Privilege escalation</text>
+                <line x1="300" y1="38" x2="340" y2="38" style="stroke:var(--green)" marker-end="url(#ar2)"/>
+                <rect x="345" y="16" width="165" height="44" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+                <text x="427" y="42" text-anchor="middle" style="fill:var(--text)">Lateral movement</text>
+                <line x1="427" y1="60" x2="427" y2="100" style="stroke:var(--violet)" marker-end="url(#ar2)"/>
+                <rect x="345" y="104" width="165" height="44" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+                <text x="427" y="130" text-anchor="middle" style="fill:var(--text)">Data exfiltration</text>
+                <line x1="345" y1="126" x2="70" y2="126" style="stroke:var(--muted);stroke-width:1" stroke-dasharray="3 3"/>
+                <line x1="427" y1="148" x2="427" y2="188" style="stroke:var(--red)" marker-end="url(#ar2)"/>
+                <rect x="300" y="192" width="210" height="52" style="fill:none;stroke:var(--red);stroke-width:1.5"/>
+                <text x="405" y="214" text-anchor="middle" style="fill:var(--text)">Encryption + ransom note</text>
+                <text x="405" y="230" text-anchor="middle" style="fill:var(--muted);font-size:9px">payment demand</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-cap">FIG. 03 — Typical ransomware progression with double extortion.</p>
+
+          <div class="video-slot" data-video="videos/explainer_ransomware.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(43,255,140,.8)" data-density="0.4"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_ransomware</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Offline (air-gapped) backups, tested regularly for restore reliability</li>
+            <li>Network segmentation to contain lateral movement</li>
+            <li>Prompt patching of internet-exposed services (RDP, VPN)</li>
+            <li>A documented, rehearsed incident-response plan</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>In an isolated VM with no real data, download the industry-standard <b>EICAR test file</b> (eicar.org) and confirm your antivirus flags and quarantines it — a completely safe way to test detection without any real malicious code.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 04 — MALWARE & ZERO-DAY -->
+    <article class="attack" id="malware-zeroday">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(43,255,140,.75)" data-density="0.36"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="5"/><path d="M12 8V5M9 5l1.5 2M15 5l-1.5 2M5 13H2M22 13h-3M6 18l-2 2M18 18l2 2M6 8l-2-2M18 8l2-2"/></svg>CASE-04 / Malicious Software</span><h2 style="font-size:1.8rem;">Malware &amp; Zero-Day Exploits</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-critical" style="position:static;">Frequency: Critical</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1203/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1203</span> &middot; Exploitation for Client Execution</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">Malware is software built to harm: stealing data, spying,
+          destroying, or seizing control. A <b>zero-day</b> is a vulnerability still unknown to the vendor at the
+          moment it's exploited — meaning no patch exists yet.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Delivery</b> — a poisoned attachment, compromised site, USB drive, or tampered software dependency.</li>
+            <li><b>Exploitation</b> — the code abuses a software flaw to execute without authorization.</li>
+            <li><b>Installation</b> — persistence is established (auto-start entry, hidden service).</li>
+            <li><b>Command &amp; control</b> — a connection to a remote server receives further instructions.</li>
+            <li><b>Objective</b> — data theft, espionage, sabotage, or a ransomware payload is deployed.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> an unfamiliar process consuming abnormal resources,
+          outbound connections to unusual addresses, security tools silently disabled.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="ar7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+              <g style="font-family:'IBM Plex Mono';font-size:9.5px;fill:var(--text)">
+                <rect x="10" y="86" width="100" height="46" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+                <text x="60" y="113" text-anchor="middle">Delivery</text>
+                <line x1="110" y1="109" x2="145" y2="109" style="stroke:var(--green)" marker-end="url(#ar7)"/>
+                <rect x="150" y="86" width="100" height="46" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+                <text x="200" y="113" text-anchor="middle">Exploitation</text>
+                <line x1="250" y1="109" x2="285" y2="109" style="stroke:var(--green)" marker-end="url(#ar7)"/>
+                <rect x="290" y="86" width="100" height="46" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+                <text x="340" y="113" text-anchor="middle">Installation</text>
+                <line x1="390" y1="109" x2="425" y2="109" style="stroke:var(--red)" marker-end="url(#ar7)"/>
+                <rect x="430" y="86" width="85" height="46" style="fill:none;stroke:var(--red);stroke-width:1.4"/>
+                <text x="472" y="106" text-anchor="middle" style="font-size:8.5px">C2</text>
+                <text x="472" y="120" text-anchor="middle" style="font-size:8px;fill:var(--muted)">remote</text>
+                <line x1="472" y1="132" x2="472" y2="168" style="stroke:var(--red)" marker-end="url(#ar7)"/>
+                <rect x="330" y="172" width="185" height="34" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+                <text x="422" y="194" text-anchor="middle" style="font-size:9px;fill:var(--red)">Theft / sabotage / ransomware</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-cap">FIG. 04 — Malware lifecycle, from delivery to final objective.</p>
+
+          <div class="video-slot" data-video="videos/explainer_malware_zeroday.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(43,255,140,.7)" data-density="0.34"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_malware_zeroday</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Fast, systematic patch management</li>
+            <li>Behavior-based detection (EDR) rather than signatures alone</li>
+            <li>Segmentation and regular backup of critical systems</li>
+            <li>Sandboxing suspicious files before they're ever opened</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Pick a CVE from this month's list on cve.org, read its description and CVSS score, and map it onto the execution-chain stages above (delivery, exploitation, installation, C2, objective).</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+    <article class="attack" id="virus">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(43,255,140,.8)" data-density="0.34"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>CASE-11 / Malicious Software</span><h2 style="font-size:1.8rem;">Computer Virus</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-medium" style="position:static;">Frequency: Medium</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1204/002/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1204.002</span> &middot; User Execution: Malicious File</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">A virus is malicious code that attaches itself to a legitimate host file or program. It stays dormant until that file is opened or executed, at which point it replicates by inserting copies of itself into other files on the system.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Attachment</b> — the virus code embeds itself inside a legitimate executable, document, or script.</li>
+            <li><b>Activation</b> — the infected host file is opened or run by the user, triggering the virus.</li>
+            <li><b>Replication</b> — the virus copies itself into other files and programs on the same system.</li>
+            <li><b>Payload</b> — once conditions are met, it delivers its payload — corruption, theft, or further spread.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> unexplained file-size growth, programs behaving erratically, files that won't open the way they used to.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 544 140" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arN11" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="65.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Legit file</text>
+<text x="65.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">carrier</text>
+<line x1="120" y1="55" x2="142" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN11)"/>
+<rect x="148" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="203.0" y="60" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">User opens file</text>
+<line x1="258" y1="55" x2="280" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN11)"/>
+<rect x="286" y="30" width="110" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+<text x="341.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Virus replicates</text>
+<text x="341.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">infects other files</text>
+<line x1="396" y1="55" x2="418" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN11)"/>
+<rect x="424" y="30" width="110" height="50" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+<text x="479.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Payload triggers</text>
+<text x="479.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">damage / spread</text>
+</svg>
+          </div>
+          <p class="diagram-cap">FIG. 11 — Computer Virus execution flow.</p>
+
+          <div class="video-slot" data-video="videos/explainer_virus.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(43,255,140,.8)" data-density="0.28"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_virus</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Endpoint antivirus with up-to-date signatures and heuristic scanning</li>
+            <li>Disable auto-run for removable media and email attachments</li>
+            <li>Regular file-integrity monitoring on critical systems</li>
+            <li>User training on not opening unexpected attachments</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>In a disposable VM, download the EICAR test file and place it inside a sandboxed office document (macros disabled) to see how endpoint protection intercepts a file-based threat before execution.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="attack" id="worm">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(43,255,140,.85)" data-density="0.38"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2 0 2 4 4 4s2-4 4-4 2 4 4 4 2-4 4-4 2 4 4 4"/></svg>CASE-12 / Malicious Software</span><h2 style="font-size:1.8rem;">Worm</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-high" style="position:static;">Frequency: High</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1210/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1210</span> &middot; Exploitation of Remote Services</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">Unlike a virus, a worm doesn't need a host file or a user action — it self-propagates across a network by exploiting vulnerabilities, spreading from machine to machine on its own, often at exponential speed.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Scanning</b> — the worm probes the network for machines with a vulnerable, unpatched service.</li>
+            <li><b>Exploitation</b> — it exploits that vulnerability to gain code execution without any user interaction.</li>
+            <li><b>Self-copy</b> — a copy of the worm is transferred and launched on the newly infected machine.</li>
+            <li><b>Propagation</b> — the new host immediately begins scanning for its own next targets — spread compounds.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> sudden network-wide slowdowns, identical suspicious traffic from many internal hosts at once.</div>
+
+          <div class="example-box" style="border-left-color:var(--green); background:rgba(43,255,140,.06);">
+            <b>Real number:</b> the Code Red worm (2001) infected roughly 658 servers at first release —
+            within 19 hours it had spread to over 300,000, doubling its infected population every 37 minutes
+            at peak. That growth curve, not any single payload, is what makes worms uniquely dangerous.
+          </div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 544 140" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arN12" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="65.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Vulnerable host</text>
+<text x="65.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">scanned</text>
+<line x1="120" y1="55" x2="142" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN12)"/>
+<rect x="148" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="203.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Exploit fires</text>
+<text x="203.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">no user action</text>
+<line x1="258" y1="55" x2="280" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN12)"/>
+<rect x="286" y="30" width="110" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+<text x="341.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Worm copies itself</text>
+<text x="341.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">new host infected</text>
+<line x1="396" y1="55" x2="418" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN12)"/>
+<rect x="424" y="30" width="110" height="50" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+<text x="479.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Spreads further</text>
+<text x="479.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">exponential</text>
+</svg>
+          </div>
+          <p class="diagram-cap">FIG. 12 — Worm execution flow.</p>
+
+          <div class="video-slot" data-video="videos/explainer_worm.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(43,255,140,.85)" data-density="0.32"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_worm</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Prompt patching of network-facing services</li>
+            <li>Network segmentation to contain automatic spread</li>
+            <li>Disable unused services and ports</li>
+            <li>Intrusion detection tuned for scanning/propagation patterns</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Look up the 2001 Code Red worm's spread curve (658 initial servers → 300,000+ within 19 hours) and estimate its infection-doubling time. Compare it to a realistic patch-deployment timeline.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="attack" id="trojan">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(43,255,140,.75)" data-density="0.32"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="1"/><path d="M3 9h18M12 9v11M7 9c0-3 2-5 5-5s5 2 5 5"/></svg>CASE-13 / Malicious Software</span><h2 style="font-size:1.8rem;">Trojan Horse</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-high" style="position:static;">Frequency: High</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1204/002/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1204.002</span> &middot; User Execution: Malicious File</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">A trojan disguises itself as legitimate, desirable software — a cracked game, a free utility, an invoice — to trick the user into installing it themselves. Once run, it delivers a hidden malicious payload with no self-replication. The name is borrowed from the wooden horse the Greeks left outside Troy: the gift itself wasn't the threat — what it was hiding inside was.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Disguise</b> — the malware is packaged to look like a wanted, harmless file or application.</li>
+            <li><b>Distribution</b> — it's offered via a download site, email attachment, or bundled installer — cracked games and pirated software are a classic carrier.</li>
+            <li><b>Voluntary install</b> — the user runs it believing it's the legitimate software they wanted; nothing looks wrong while they play or work.</li>
+            <li><b>Hidden payload</b> — the malicious code keeps running in the background, often surviving long after the disguise (the game, the tool) has been closed.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> software from an unofficial source, install prompts requesting excessive permissions, new unexplained background processes.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 544 140" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arN13" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="65.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Disguised file</text>
+<text x="65.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">looks legit</text>
+<line x1="120" y1="55" x2="142" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN13)"/>
+<rect x="148" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="203.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">User installs it</text>
+<text x="203.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">willingly</text>
+<line x1="258" y1="55" x2="280" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN13)"/>
+<rect x="286" y="30" width="110" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+<text x="341.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Hidden payload runs</text>
+<text x="341.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">in background</text>
+<line x1="396" y1="55" x2="418" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN13)"/>
+<rect x="424" y="30" width="110" height="50" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+<text x="479.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Backdoor / theft</text>
+<text x="479.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">established</text>
+</svg>
+          </div>
+          <p class="diagram-cap">FIG. 13 — Trojan Horse execution flow.</p>
+
+          <div class="video-slot" data-video="videos/explainer_trojan.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(43,255,140,.75)" data-density="0.26"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_trojan</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Install software only from official, verified sources</li>
+            <li>Application allow-listing on managed endpoints</li>
+            <li>Sandboxed execution for unverified downloads</li>
+            <li>EDR alerting on unexpected outbound connections after install</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Audit your own installed apps and browser extensions: for each, can you name the exact source you downloaded it from and verify its publisher signature? Flag anything you can't verify.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="attack" id="rootkit">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(43,255,140,.9)" data-density="0.4"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>CASE-14 / Malicious Software</span><h2 style="font-size:1.8rem;">Rootkit</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-critical" style="position:static;">Frequency: Critical</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1014/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1014</span> &middot; Rootkit</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">A rootkit is designed to hide the presence of an intrusion — masking malicious files, processes, and network connections from the operating system and security tools, often by operating at kernel level.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Foothold</b> — the attacker first gains privileged access through another technique.</li>
+            <li><b>Kernel/driver install</b> — the rootkit installs itself deep in the OS, often at kernel or bootloader level.</li>
+            <li><b>API hooking</b> — it intercepts system calls so infected files and processes stay invisible to normal tools.</li>
+            <li><b>Persistent stealth</b> — the attacker operates for extended periods with minimal risk of discovery.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> security tools reporting a clean system despite other evidence of compromise, unexplained kernel-level driver installs.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 544 140" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arN14" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="65.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Privileged access</text>
+<text x="65.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">gained</text>
+<line x1="120" y1="55" x2="142" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN14)"/>
+<rect x="148" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="203.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Rootkit installs</text>
+<text x="203.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">kernel-level</text>
+<line x1="258" y1="55" x2="280" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN14)"/>
+<rect x="286" y="30" width="110" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+<text x="341.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Hooks OS calls</text>
+<text x="341.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">hides itself</text>
+<line x1="396" y1="55" x2="418" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN14)"/>
+<rect x="424" y="30" width="110" height="50" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+<text x="479.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Long-term stealth</text>
+<text x="479.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">access</text>
+</svg>
+          </div>
+          <p class="diagram-cap">FIG. 14 — Rootkit execution flow.</p>
+
+          <div class="video-slot" data-video="videos/explainer_rootkit.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(43,255,140,.9)" data-density="0.34"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_rootkit</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Secure/measured boot and kernel integrity verification</li>
+            <li>Out-of-band forensic scanning (boot from trusted external media)</li>
+            <li>Least privilege to limit how attackers reach kernel-level access</li>
+            <li>Behavioral EDR that doesn't rely solely on OS-reported state</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>On a lab machine, compare a standard process list against a boot-time scan from bootable antivirus media — the gap between the two is exactly what a rootkit is built to hide.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="attack" id="spyware">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(43,255,140,.7)" data-density="0.3"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>CASE-15 / Malicious Software</span><h2 style="font-size:1.8rem;">Spyware &amp; Keyloggers</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-medium" style="position:static;">Frequency: Medium</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1056/001/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1056.001</span> &middot; Input Capture: Keylogging</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">Spyware quietly monitors a victim's activity — keystrokes, screenshots, browsing history, camera or microphone — and exfiltrates it to the attacker. A keylogger is a common, narrowly-focused form that records every keystroke typed.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Covert install</b> — delivered via a trojan, malicious attachment, or physical access to the device.</li>
+            <li><b>Silent monitoring</b> — the software runs invisibly, capturing keystrokes, screens, or credentials.</li>
+            <li><b>Local buffering</b> — captured data is stored locally, often encrypted, to avoid detection.</li>
+            <li><b>Exfiltration</b> — the data is periodically sent to a server the attacker controls.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> unexpected battery drain or CPU use on idle devices, unfamiliar processes with network activity, accounts logged in from unknown locations.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 544 140" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arN15" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="65.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Covert install</text>
+<text x="65.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">hidden</text>
+<line x1="120" y1="55" x2="142" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN15)"/>
+<rect x="148" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="203.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Captures activity</text>
+<text x="203.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">keys / screen</text>
+<line x1="258" y1="55" x2="280" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN15)"/>
+<rect x="286" y="30" width="110" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+<text x="341.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Buffers data</text>
+<text x="341.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">locally</text>
+<line x1="396" y1="55" x2="418" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN15)"/>
+<rect x="424" y="30" width="110" height="50" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+<text x="479.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Exfiltrates</text>
+<text x="479.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">to attacker</text>
+</svg>
+          </div>
+          <p class="diagram-cap">FIG. 15 — Spyware &amp; Keyloggers execution flow.</p>
+
+          <div class="video-slot" data-video="videos/explainer_spyware.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(43,255,140,.7)" data-density="0.24"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_spyware</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Endpoint protection with behavioral monitoring, not just signatures</li>
+            <li>Hardware/software keystroke-injection protections on sensitive systems</li>
+            <li>Regular review of installed applications and browser extensions</li>
+            <li>MFA so a captured password alone isn't enough for account takeover</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Open your browser's permissions page and audit which sites/extensions have microphone, camera, or keystroke-adjacent access. Revoke anything you don't recognize or no longer need.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="attack" id="botnet">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(43,255,140,.85)" data-density="0.36"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8 7l7 0M7.3 8.3L11 16M16.7 8.3L13 16"/></svg>CASE-16 / Malicious Software</span><h2 style="font-size:1.8rem;">Botnet &amp; Command-and-Control</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-high" style="position:static;">Frequency: High</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1071/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1071</span> &middot; Application Layer Protocol</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">A botnet is a network of compromised devices — computers, servers, IoT devices — silently controlled by an attacker through a command-and-control (C2) channel. The owners rarely know their device is part of one.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Mass infection</b> — malware is distributed broadly to build up a large pool of infected devices.</li>
+            <li><b>C2 registration</b> — each infected device ("bot") checks in with the attacker's C2 infrastructure.</li>
+            <li><b>Standby</b> — bots wait silently for instructions, often blending in with normal traffic.</li>
+            <li><b>Coordinated action</b> — the botherder issues a command — spam, DDoS, credential stuffing — executed at scale.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> periodic outbound connections to the same unfamiliar server, device activity at odd hours with no user present.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 544 140" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arN16" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="65.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Mass infection</text>
+<text x="65.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">many devices</text>
+<line x1="120" y1="55" x2="142" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN16)"/>
+<rect x="148" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="203.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Bots check in</text>
+<text x="203.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">to C2 server</text>
+<line x1="258" y1="55" x2="280" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN16)"/>
+<rect x="286" y="30" width="110" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+<text x="341.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Standby mode</text>
+<text x="341.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">blends in</text>
+<line x1="396" y1="55" x2="418" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN16)"/>
+<rect x="424" y="30" width="110" height="50" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+<text x="479.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Coordinated attack</text>
+<text x="479.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">on command</text>
+</svg>
+          </div>
+          <p class="diagram-cap">FIG. 16 — Botnet &amp; Command-and-Control execution flow.</p>
+
+          <div class="video-slot" data-video="videos/explainer_botnet.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(43,255,140,.85)" data-density="0.30"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_botnet</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Network egress filtering and DNS monitoring for known C2 patterns</li>
+            <li>Firmware updates and credential changes on IoT devices</li>
+            <li>Network traffic baselining to flag beaconing behavior</li>
+            <li>Rapid isolation of devices showing C2-like communication</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Run Wireshark (or your router's traffic log) on your own home network for 10 minutes and flag any device making repeated connections to the same unfamiliar external IP — classic beaconing.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="attack" id="cryptojacking">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(43,255,140,.65)" data-density="0.28"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.4 1.1-2 2.5-2s2.5.7 2.5 2c0 2.5-5 1.5-5 4 0 1.3 1.1 2 2.5 2s2.5-.6 2.5-2"/></svg>CASE-17 / Malicious Software</span><h2 style="font-size:1.8rem;">Cryptojacking</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-medium" style="position:static;">Frequency: Medium</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1496/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1496</span> &middot; Resource Hijacking</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">Cryptojacking hijacks a victim's computing resources — CPU, GPU, cloud compute — to mine cryptocurrency for the attacker, without consent. It rarely steals data directly, but degrades performance and inflates costs.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Delivery</b> — mining code is delivered via a malicious script, browser extension, or compromised package.</li>
+            <li><b>Silent execution</b> — the miner runs in the background, throttled to avoid immediately alerting the user.</li>
+            <li><b>Resource hijack</b> — CPU/GPU cycles are diverted to solving cryptocurrency proof-of-work puzzles.</li>
+            <li><b>Payout</b> — mined currency is sent to a wallet controlled by the attacker.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> sustained high CPU/GPU usage with no matching user activity, spiking cloud compute bills, devices running hot and loud.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 544 140" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arN17" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="65.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Miner delivered</text>
+<text x="65.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">script / package</text>
+<line x1="120" y1="55" x2="142" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN17)"/>
+<rect x="148" y="30" width="110" height="50" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+<text x="203.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Runs silently</text>
+<text x="203.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">throttled</text>
+<line x1="258" y1="55" x2="280" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN17)"/>
+<rect x="286" y="30" width="110" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+<text x="341.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Hijacks CPU/GPU</text>
+<text x="341.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">resources</text>
+<line x1="396" y1="55" x2="418" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN17)"/>
+<rect x="424" y="30" width="110" height="50" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+<text x="479.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Mines for attacker</text>
+<text x="479.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">payout</text>
+</svg>
+          </div>
+          <p class="diagram-cap">FIG. 17 — Cryptojacking execution flow.</p>
+
+          <div class="video-slot" data-video="videos/explainer_cryptojacking.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(43,255,140,.65)" data-density="0.22"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_cryptojacking</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Resource-usage monitoring and alerting on cloud workloads</li>
+            <li>Browser extensions and scripts restricted via allow-lists</li>
+            <li>Dependency scanning to catch compromised packages</li>
+            <li>Auto-scaling limits to cap the financial blast radius</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Open your OS resource monitor while browsing a handful of everyday sites — a tab pegging CPU at high usage while idle is worth investigating with a script blocker.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+</section>
+
+<!-- ======================================================= -->
+<!-- CATEGORY C — NETWORK LAYER                                -->
+<!-- ======================================================= -->
+<section id="network" class="cat-block" style="padding-top:0;">
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="num">C</span>
+      <div><h2>Network Layer</h2><p>Attacking the pipes data travels through, not just the endpoint.</p></div>
+    </div>
+
+    <!-- CASE 05 — DDoS -->
+    <article class="attack" id="ddos" style="border-top:none; padding-top:0;">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(33,224,255,.9)" data-density="0.3"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M4.2 4.2l4.2 4.2M2 12h6M4.2 19.8l4.2-4.2M12 22v-6M19.8 19.8l-4.2-4.2M22 12h-6M19.8 4.2l-4.2 4.2"/></svg>CASE-05 / Network Layer</span><h2 style="font-size:1.8rem;">Distributed Denial of Service (DDoS)</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-high" style="position:static;">Frequency: High</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1498/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1498</span> &middot; Network Denial of Service</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">A DDoS attack floods a server, network, or application with far
+          more traffic than it can handle, making the service unreachable for legitimate users. The traffic
+          typically comes from a <b>botnet</b> — a network of compromised machines under remote control.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Botnet build-up</b> — prior infection of poorly secured IoT devices or servers.</li>
+            <li><b>Centralized command</b> — a C2 server sends the attack order to the whole bot network.</li>
+            <li><b>Saturation</b> — thousands of machines send requests to the target simultaneously.</li>
+            <li><b>Resource exhaustion</b> — bandwidth, connections, or compute capacity are overwhelmed.</li>
+            <li><b>Outage</b> — legitimate users can no longer reach the service.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> a sudden traffic spike from unusual regions, rising
+          server error rates, abnormal latency with no legitimate load change.</div>
+
+          <h3 style="margin:30px 0 6px;" class="text-green">Why attackers run a DDoS</h3>
+          <ul class="tip-list">
+            <li><b>Competitive advantage</b> — rival hacking groups (or the businesses that hire them) disrupt a competitor's uptime and reputation.</li>
+            <li><b>Ransom demand</b> — pay up, or the flood continues; some crews run this as a straightforward extortion service.</li>
+            <li><b>Activist behavior</b> — hacktivists use the outage itself as the message, faster and louder than a traditional protest.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--red)"/></marker></defs>
+              <circle cx="60" cy="40" r="16" style="fill:none;stroke:var(--muted);stroke-width:1.2"/>
+              <circle cx="60" cy="100" r="16" style="fill:none;stroke:var(--muted);stroke-width:1.2"/>
+              <circle cx="60" cy="160" r="16" style="fill:none;stroke:var(--muted);stroke-width:1.2"/>
+              <circle cx="60" cy="220" r="16" style="fill:none;stroke:var(--muted);stroke-width:1.2"/>
+              <text x="60" y="245" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:9px">Botnet</text>
+              <line x1="76" y1="40" x2="280" y2="128" style="stroke:var(--red);stroke-width:1" marker-end="url(#ar3)"/>
+              <line x1="76" y1="100" x2="280" y2="128" style="stroke:var(--red);stroke-width:1" marker-end="url(#ar3)"/>
+              <line x1="76" y1="160" x2="280" y2="128" style="stroke:var(--red);stroke-width:1" marker-end="url(#ar3)"/>
+              <line x1="76" y1="220" x2="280" y2="128" style="stroke:var(--red);stroke-width:1" marker-end="url(#ar3)"/>
+              <rect x="290" y="100" width="180" height="56" style="fill:none;stroke:var(--cyan);stroke-width:1.5"/>
+              <text x="380" y="124" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:11px">Target server</text>
+              <text x="380" y="140" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:9px">request flood ×1000</text>
+              <line x1="380" y1="156" x2="380" y2="196" style="stroke:var(--muted)" stroke-dasharray="3 3"/>
+              <text x="380" y="214" text-anchor="middle" style="fill:var(--red);font-family:'IBM Plex Mono';font-size:10px">Service unavailable</text>
+            </svg>
+          </div>
+          <p class="diagram-cap">FIG. 05 — Botnet traffic converging on a single target via handlers and zombie agents.</p>
+
+          <div class="video-slot" data-video="videos/explainer_ddos.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(33,224,255,.7)" data-density="0.28"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_ddos</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li><b>Load balancers &amp; firewalls</b> — reroute traffic across servers to remove any single point of failure, and cap requests per IP</li>
+            <li><b>DDoS mitigation services and load distribution</b> (CDN, anycast)</li>
+            <li><b>Early detection &amp; a response plan</b> — the faster a flood is recognized, the faster it can be filtered</li>
+            <li><b>Cloud-hosted infrastructure</b> — providers like AWS and Azure absorb volumetric floods with capacity most organizations can't match on their own</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Set a rate-limiting rule on a sandboxed local web server (e.g. nginx <code>limit_req</code>) and load-test it against yourself with Apache Bench to watch the limiter actually engage.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 06 — MITM -->
+    <article class="attack" id="mitm">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(33,224,255,.7)" data-density="0.26"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l-3-3M21 17H8l3 3"/></svg>CASE-06 / Network Layer</span><h2 style="font-size:1.8rem;">Man-in-the-Middle (MITM)</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-medium" style="position:static;">Frequency: Medium</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1557/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1557</span> &middot; Adversary-in-the-Middle</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">In a MITM attack, the attacker quietly positions itself between
+          two parties who believe they're communicating directly — a user and their bank's website, say — to read,
+          alter, or redirect the exchange. The classic vector is an unencrypted public Wi-Fi network or a spoofed
+          certificate.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Positioning</b> — the attacker gets onto the network path (public Wi-Fi, ARP spoofing, DNS spoofing).</li>
+            <li><b>Interception</b> — traffic between client and server is routed through the attacker's machine.</li>
+            <li><b>Decryption / relay</b> — where encryption is missing or bypassed, the content becomes readable.</li>
+            <li><b>Tampering</b> — the attacker can alter data in transit (amount, link, content).</li>
+            <li><b>Pass-through</b> — both parties keep communicating, unaware of the intrusion.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> an invalid-certificate warning, a URL in HTTP where
+          HTTPS was expected, repeated Wi-Fi disconnects followed by reconnection to a similarly named network.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="ar4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+              <rect x="10" y="80" width="120" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.4"/>
+              <text x="70" y="110" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:11px">Client</text>
+              <rect x="390" y="80" width="120" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.4"/>
+              <text x="450" y="110" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:11px">Server</text>
+              <line x1="130" y1="105" x2="200" y2="105" style="stroke:var(--muted);stroke-dasharray:4 4"/>
+              <line x1="330" y1="105" x2="390" y2="105" style="stroke:var(--muted);stroke-dasharray:4 4"/>
+              <rect x="205" y="70" width="120" height="70" style="fill:none;stroke:var(--red);stroke-width:1.6"/>
+              <text x="265" y="98" text-anchor="middle" style="fill:var(--red);font-family:'IBM Plex Mono';font-size:10px">Attacker</text>
+              <text x="265" y="114" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">reads / alters</text>
+              <text x="265" y="128" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">the traffic</text>
+              <text x="265" y="40" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:9px">"direct connection" (perceived)</text>
+              <line x1="70" y1="55" x2="450" y2="55" style="stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/>
+            </svg>
+          </div>
+          <p class="diagram-cap">FIG. 06 — The attacker inserts itself between client and server, undetected by either.</p>
+
+          <div class="video-slot" data-video="videos/explainer_mitm.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(33,224,255,.6)" data-density="0.24"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_mitm</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Strict HTTPS (HSTS) with systematic certificate verification</li>
+            <li>Trusted VPN use on public networks</li>
+            <li>ARP/DNS spoofing protections on internal networks</li>
+            <li>Mutual authentication for sensitive exchanges</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>On a network you own, use Wireshark to capture your own traffic on an HTTP (not HTTPS) test page and see exactly how much content is readable in plaintext.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+    <article class="attack" id="ip-spoofing">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(33,224,255,.75)" data-density="0.3"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9c3-2 6-2 10-2s7 0 10 2c0 5-4 9-10 9S2 14 2 9z"/><circle cx="8" cy="10" r="1.4"/><circle cx="16" cy="10" r="1.4"/></svg>CASE-18 / Network Layer</span><h2 style="font-size:1.8rem;">IP Spoofing</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-medium" style="position:static;">Frequency: Medium</span><span class="attck-badge" style="cursor:default;">MITRE ATT&amp;CK <span class="text-cyan">n/a</span> &middot; No standalone Enterprise ATT&CK ID — an enabling technique, see Network DoS (T1498) / Adversary-in-the-Middle (T1557)</span></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">IP spoofing forges the source address in network packets, making traffic appear to come from a trusted host. It's rarely the end goal itself — it's an enabling technique behind DDoS amplification, session attacks, and bypassing IP-based trust.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Header forging</b> — the attacker crafts packets with a fabricated source IP address.</li>
+            <li><b>Trust exploitation</b> — the forged packets are sent to a system that trusts requests from that address range.</li>
+            <li><b>Response misdirection</b> — any reply is sent to the spoofed address, not the real attacker.</li>
+            <li><b>Enabled attack</b> — the technique is used to power DDoS amplification or bypass access controls.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> traffic claiming to originate internally arriving from an external interface, replies going to addresses that never sent a request.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 544 140" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arN18" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" style="fill:none;stroke:var(--cyan);stroke-width:1.3"/>
+<text x="65.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Forged packet</text>
+<text x="65.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">fake source IP</text>
+<line x1="120" y1="55" x2="142" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN18)"/>
+<rect x="148" y="30" width="110" height="50" style="fill:none;stroke:var(--cyan);stroke-width:1.3"/>
+<text x="203.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Sent to target</text>
+<text x="203.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">looks trusted</text>
+<line x1="258" y1="55" x2="280" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN18)"/>
+<rect x="286" y="30" width="110" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+<text x="341.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Target replies</text>
+<text x="341.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">to spoofed IP</text>
+<line x1="396" y1="55" x2="418" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN18)"/>
+<rect x="424" y="30" width="110" height="50" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+<text x="479.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Enables DDoS / bypass</text>
+<text x="479.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">downstream</text>
+</svg>
+          </div>
+          <p class="diagram-cap">FIG. 18 — IP Spoofing execution flow.</p>
+
+          <div class="video-slot" data-video="videos/explainer_ip_spoofing.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(33,224,255,.75)" data-density="0.24"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_ip_spoofing</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Ingress/egress filtering (BCP38) to drop obviously forged packets</li>
+            <li>Disable IP-based trust relationships between systems</li>
+            <li>Use cryptographic authentication instead of source-IP trust</li>
+            <li>Anomaly detection on asymmetric or unexpected traffic paths</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Check your home router's (or cloud provider's) documentation for egress filtering / BCP38 support — most consumer routers ship with it disabled by default.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="attack" id="dns-spoofing">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(33,224,255,.85)" data-density="0.34"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.7 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.7-4-9s1.5-6.5 4-9z"/></svg>CASE-19 / Network Layer</span><h2 style="font-size:1.8rem;">DNS Spoofing &amp; Cache Poisoning</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-high" style="position:static;">Frequency: High</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1557/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1557</span> &middot; Adversary-in-the-Middle</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">DNS spoofing feeds a resolver or a victim's machine a forged DNS response, redirecting a legitimate domain name to an attacker-controlled IP address — silently routing users to a fake site while the address bar still shows the real name.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Interception or racing</b> — the attacker intercepts a DNS query or races the real response with a forged one.</li>
+            <li><b>Forged response</b> — a fake IP address is returned, pointing the domain to attacker infrastructure.</li>
+            <li><b>Cache poisoning</b> — if the forged record is cached by a resolver, it spreads to every user of that resolver.</li>
+            <li><b>Silent redirection</b> — victims are transparently routed to a phishing site or MITM proxy.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> a familiar site suddenly asking to reinstall a certificate or re-enter credentials, DNS lookups resolving to unfamiliar IP ranges.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 544 140" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arN19" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" style="fill:none;stroke:var(--cyan);stroke-width:1.3"/>
+<text x="65.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">DNS query sent</text>
+<text x="65.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">for real domain</text>
+<line x1="120" y1="55" x2="142" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN19)"/>
+<rect x="148" y="30" width="110" height="50" style="fill:none;stroke:var(--cyan);stroke-width:1.3"/>
+<text x="203.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Forged reply</text>
+<text x="203.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">wins the race</text>
+<line x1="258" y1="55" x2="280" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN19)"/>
+<rect x="286" y="30" width="110" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+<text x="341.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Resolver caches it</text>
+<text x="341.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">spreads further</text>
+<line x1="396" y1="55" x2="418" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN19)"/>
+<rect x="424" y="30" width="110" height="50" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+<text x="479.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">User redirected</text>
+<text x="479.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">to fake site</text>
+</svg>
+          </div>
+          <p class="diagram-cap">FIG. 19 — DNS Spoofing &amp; Cache Poisoning execution flow.</p>
+
+          <div class="video-slot" data-video="videos/explainer_dns_spoofing.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(33,224,255,.85)" data-density="0.28"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_dns_spoofing</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>DNSSEC to cryptographically validate DNS responses</li>
+            <li>DNS-over-HTTPS/TLS to prevent easy interception</li>
+            <li>Resolver hardening against cache-poisoning race conditions</li>
+            <li>Certificate pinning for critical applications</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Run <code>dig +dnssec yourdomain.com</code> against your DNS provider and look for the AD (Authenticated Data) flag to confirm DNSSEC validation is active.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="attack" id="session-hijacking">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(33,224,255,.7)" data-density="0.3"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="14" r="4"/><path d="M10 11l10-10M17 4l3 3M14 7l3 3"/></svg>CASE-20 / Network Layer</span><h2 style="font-size:1.8rem;">Session Hijacking</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-high" style="position:static;">Frequency: High</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1539/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1539</span> &middot; Steal Web Session Cookie</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">Session hijacking steals an already-authenticated session — typically by capturing a session cookie or token — letting the attacker impersonate the victim without ever needing their password.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Session capture</b> — a session cookie/token is stolen via XSS, packet sniffing, or a MITM position.</li>
+            <li><b>Replay</b> — the attacker injects the stolen token into their own browser or client.</li>
+            <li><b>Session assumed</b> — the server accepts the token as valid and treats the attacker as the logged-in user.</li>
+            <li><b>Abuse</b> — the attacker acts within the account — no login or password ever required.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> the same account active from two very different locations simultaneously, actions taken that the real user doesn't recognize.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 544 140" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arN20" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" style="fill:none;stroke:var(--cyan);stroke-width:1.3"/>
+<text x="65.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Token stolen</text>
+<text x="65.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">XSS / sniffing</text>
+<line x1="120" y1="55" x2="142" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN20)"/>
+<rect x="148" y="30" width="110" height="50" style="fill:none;stroke:var(--cyan);stroke-width:1.3"/>
+<text x="203.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Attacker replays it</text>
+<text x="203.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">own client</text>
+<line x1="258" y1="55" x2="280" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN20)"/>
+<rect x="286" y="30" width="110" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+<text x="341.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Server accepts</text>
+<text x="341.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">valid session</text>
+<line x1="396" y1="55" x2="418" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN20)"/>
+<rect x="424" y="30" width="110" height="50" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+<text x="479.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Account abused</text>
+<text x="479.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">no password needed</text>
+</svg>
+          </div>
+          <p class="diagram-cap">FIG. 20 — Session Hijacking execution flow.</p>
+
+          <div class="video-slot" data-video="videos/explainer_session_hijacking.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(33,224,255,.7)" data-density="0.24"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_session_hijacking</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Secure, HttpOnly, SameSite cookie flags on session tokens</li>
+            <li>Short session lifetimes with re-authentication for sensitive actions</li>
+            <li>TLS everywhere to prevent in-transit token capture</li>
+            <li>Binding sessions to device/IP fingerprint where feasible</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Inspect a site you use daily with browser dev tools: check whether its session cookies have Secure, HttpOnly, and SameSite flags set. A surprising number of real sites miss one.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+</section>
+
+<!-- ======================================================= -->
+<!-- CATEGORY D — APPLICATION LAYER                            -->
+<!-- ======================================================= -->
+<section id="application" class="cat-block" style="padding-top:0;">
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="num">D</span>
+      <div><h2>Application Layer</h2><p>Exploiting how software trusts the input it's handed.</p></div>
+    </div>
+
+    <!-- CASE 07 — SQL INJECTION -->
+    <article class="attack" id="sqli" style="border-top:none; padding-top:0;">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(155,123,255,.9)" data-density="0.32"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>CASE-07 / Application Layer</span><h2 style="font-size:1.8rem;">SQL Injection</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-critical" style="position:static;">Frequency: Critical</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1190/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1190</span> &middot; Exploit Public-Facing Application</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">When an application builds a SQL query by directly inserting
+          user input without filtering it, an attacker can inject extra SQL instructions. This can expose, alter,
+          or delete data — or even bypass authentication entirely.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Identification</b> — the attacker finds an input field connected to a database (form, URL parameter).</li>
+            <li><b>Injection testing</b> — special characters are inserted to observe how the app responds.</li>
+            <li><b>Payload construction</b> — a query is crafted to alter the original SQL logic.</li>
+            <li><b>Execution</b> — the database runs the modified query as if it were legitimate.</li>
+            <li><b>Extraction / tampering</b> — confidential data is retrieved or unauthorized changes are made.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> raw SQL error messages shown to the user, odd behavior
+          when special characters are entered, abnormally long queries in the logs.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 520 240" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="ar5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+              <rect x="20" y="20" width="200" height="50" style="fill:none;stroke:var(--green);stroke-width:1.4"/>
+              <text x="120" y="42" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:10px">Input field</text>
+              <text x="120" y="58" text-anchor="middle" style="fill:var(--red);font-family:'IBM Plex Mono';font-size:9px">' OR '1'='1</text>
+              <line x1="120" y1="70" x2="120" y2="110" style="stroke:var(--green)" marker-end="url(#ar5)"/>
+              <rect x="20" y="114" width="260" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.4"/>
+              <text x="150" y="134" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9px">Query built server-side</text>
+              <text x="150" y="150" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">SELECT * FROM users WHERE id='...'</text>
+              <line x1="150" y1="164" x2="150" y2="196" style="stroke:var(--red)" marker-end="url(#ar5)"/>
+              <rect x="20" y="200" width="260" height="34" style="fill:none;stroke:var(--red);stroke-width:1.5"/>
+              <text x="150" y="222" text-anchor="middle" style="fill:var(--red);font-family:'IBM Plex Mono';font-size:10px">Database compromised</text>
+              <rect x="310" y="90" width="190" height="70" style="fill:none;stroke:var(--muted);stroke-width:1"/>
+              <text x="405" y="110" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:9px">Expected original query:</text>
+              <text x="405" y="128" text-anchor="middle" style="fill:var(--green);font-family:'IBM Plex Mono';font-size:8px">... WHERE id = 'value'</text>
+              <text x="405" y="146" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:9px">condition always true</text>
+            </svg>
+          </div>
+          <p class="diagram-cap">FIG. 07 — An unfiltered input rewrites the logic of the SQL query.</p>
+
+          <div class="video-slot" data-video="videos/explainer_sql_injection.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(155,123,255,.7)" data-density="0.3"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_sql_injection</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Prepared statements / a secure ORM — never string-concatenated queries</li>
+            <li>Strict validation and escaping of all user input</li>
+            <li>Least-privilege database accounts for the application layer</li>
+            <li>A web application firewall (WAF) as an added layer</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>In a deliberately vulnerable practice app like <b>OWASP Juice Shop</b> or <b>DVWA</b> (run locally, built exactly for this), try the classic <code>' OR '1'='1</code> login bypass — then fix the query with a prepared statement and confirm it stops working.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 08 — XSS -->
+    <article class="attack" id="xss">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(155,123,255,.7)" data-density="0.28"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L2 12l6 7M16 5l6 7-6 7"/></svg>CASE-08 / Application Layer</span><h2 style="font-size:1.8rem;">Cross-Site Scripting (XSS)</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-high" style="position:static;">Frequency: High</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1190/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1190</span> &middot; Exploit Public-Facing Application</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">XSS injects malicious script into a page viewed by other users —
+          through a comment field, a search box, or a URL parameter that isn't properly sanitized. When a victim's
+          browser renders the page, it also executes the attacker's script, as if the site itself had written it.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Injection point</b> — the attacker finds a field whose content is rendered back onto the page unsanitized.</li>
+            <li><b>Script planting</b> — a malicious script is submitted (stored) or embedded in a crafted link (reflected).</li>
+            <li><b>Page render</b> — a victim loads the page; the browser treats the script as trusted site code.</li>
+            <li><b>Execution</b> — the script runs silently in the victim's session context.</li>
+            <li><b>Theft</b> — session cookies or tokens are exfiltrated to the attacker's server.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> unexpected pop-ups or redirects on a trusted site,
+          `&lt;script&gt;` fragments surviving in a comment or profile field, unexplained session hijacks.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="ar9" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+              <g style="font-family:'IBM Plex Mono';font-size:9.5px;fill:var(--text)">
+                <rect x="10" y="18" width="150" height="46" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+                <text x="85" y="44" text-anchor="middle">Attacker's script</text>
+                <line x1="160" y1="41" x2="200" y2="41" style="stroke:var(--green)" marker-end="url(#ar9)"/>
+                <rect x="205" y="18" width="160" height="46" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+                <text x="285" y="38" text-anchor="middle">Unsanitized field</text>
+                <text x="285" y="52" text-anchor="middle" style="fill:var(--muted);font-size:8px">comment / URL param</text>
+                <line x1="285" y1="64" x2="285" y2="100" style="stroke:var(--green)" marker-end="url(#ar9)"/>
+                <rect x="185" y="104" width="200" height="46" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+                <text x="285" y="124" text-anchor="middle">Page rendered for victim</text>
+                <text x="285" y="138" text-anchor="middle" style="fill:var(--muted);font-size:8px">script treated as trusted</text>
+                <line x1="285" y1="150" x2="285" y2="186" style="stroke:var(--red)" marker-end="url(#ar9)"/>
+                <rect x="150" y="190" width="270" height="34" style="fill:none;stroke:var(--red);stroke-width:1.4"/>
+                <text x="285" y="212" text-anchor="middle" style="fill:var(--red)">Session cookie exfiltrated</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-cap">FIG. 08 — A page unknowingly serves the attacker's script to every visitor.</p>
+
+          <div class="video-slot" data-video="videos/explainer_xss.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(155,123,255,.6)" data-density="0.26"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_xss.mp4</span><span>03:48</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Context-aware output encoding on every piece of rendered user content</li>
+            <li>A strict Content-Security-Policy (CSP) header</li>
+            <li>HttpOnly and Secure flags on session cookies</li>
+            <li>Input validation on both client and server side</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>In the same kind of sandboxed practice app, submit a harmless <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> into a comment field and see if it executes — then check how output encoding neutralizes it.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================================================= -->
+<!-- CATEGORY E — IDENTITY & ACCESS                             -->
+<!-- ======================================================= -->
+<section id="identity" class="cat-block" style="padding-top:0; margin-bottom:0;">
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="num">E</span>
+      <div><h2>Identity &amp; Access</h2><p>When the account logging in isn't who — or what — it appears to be.</p></div>
+    </div>
+
+    <!-- CASE 09 — BRUTE FORCE -->
+    <article class="attack" id="bruteforce" style="border-top:none; padding-top:0;">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(255,176,32,.9)" data-density="0.3"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7c0 4 2 6 2 9M12 3a7 7 0 0 1 7 7c0 2-.3 3.5-1 5M9 20c-1-2-2-4-2-8a5 5 0 0 1 10 0c0 1 0 2-.3 3M12 8a2 2 0 0 0-2 2c0 4 1 6 1 8"/></svg>CASE-09 / Identity &amp; Access</span><h2 style="font-size:1.8rem;">Brute Force &amp; Credential Stuffing</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-medium" style="position:static;">Frequency: Medium</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1110/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1110</span> &middot; Brute Force</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">Brute force automatically tries large numbers of passwords
+          against a single account. <b>Credential stuffing</b> reuses username/password pairs leaked from past
+          breaches on other services, betting that people reuse passwords.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>List assembly</b> — a password dictionary or a credential set from a prior breach.</li>
+            <li><b>Automation</b> — a script tests combinations at scale against the login form.</li>
+            <li><b>Rate-limit evasion</b> — IP rotation to dodge lockouts and blocking.</li>
+            <li><b>Match found</b> — a valid username/password pair is identified.</li>
+            <li><b>Takeover</b> — the account is accessed and exploited (fraud, resale of access).</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> a burst of failed logins in a short window, attempts
+          arriving from many different IPs against one account, successful logins at unusual hours.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="ar8" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+              <g style="font-family:'IBM Plex Mono';font-size:9.5px;fill:var(--text)">
+                <rect x="10" y="76" width="150" height="46" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+                <text x="85" y="96" text-anchor="middle">Credential list</text>
+                <text x="85" y="110" text-anchor="middle" style="fill:var(--muted);font-size:8px">(breach / dictionary)</text>
+                <line x1="160" y1="99" x2="200" y2="99" style="stroke:var(--green)" marker-end="url(#ar8)"/>
+                <rect x="205" y="76" width="150" height="46" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+                <text x="280" y="96" text-anchor="middle">Automated script</text>
+                <text x="280" y="110" text-anchor="middle" style="fill:var(--muted);font-size:8px">mass attempts</text>
+                <line x1="355" y1="99" x2="395" y2="99" style="stroke:var(--red)" marker-end="url(#ar8)"/>
+                <rect x="400" y="76" width="110" height="46" style="fill:none;stroke:var(--red);stroke-width:1.4"/>
+                <text x="455" y="96" text-anchor="middle" style="fill:var(--red)">Login form</text>
+                <line x1="455" y1="122" x2="455" y2="156" style="stroke:var(--red)" marker-end="url(#ar8)"/>
+                <text x="455" y="176" text-anchor="middle" style="fill:var(--red);font-size:9px">Account compromised</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-cap">FIG. 09 — Automated login attempts continue until a valid match is found.</p>
+
+          <div class="video-slot" data-video="videos/explainer_credential_attacks.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(255,176,32,.7)" data-density="0.28"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_credential_attacks.mp4</span><span>03:15</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>MFA everywhere — neutralizes a found password on its own</li>
+            <li>Login attempt limits with progressive account lockout</li>
+            <li>Anomaly-aware login detection (adaptive CAPTCHA, geolocation)</li>
+            <li>Unique passwords per service, enforced via a password manager</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Check your own email on haveibeenpwned.com to see how many past breaches it appears in, then verify MFA is actually enabled on every account tied to that address.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 10 — INSIDER THREAT -->
+    <article class="attack" id="insider">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(255,176,32,.7)" data-density="0.26"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7M3 3l18 18"/></svg>CASE-10 / Identity &amp; Access</span><h2 style="font-size:1.8rem;">Insider Threat</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-high" style="position:static;">Frequency: High (underreported)</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1078/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1078</span> &middot; Valid Accounts</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">An insider threat comes from someone who already has legitimate
+          access — an employee, contractor, or partner — and misuses it, either deliberately (financial motive,
+          grievance, coercion) or through negligence. Because the access itself is authorized, these incidents
+          rarely trigger perimeter alarms.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Legitimate access</b> — the individual already holds valid credentials and permissions.</li>
+            <li><b>Motive or lapse</b> — financial pressure, grievance, coercion, or simple carelessness.</li>
+            <li><b>Abuse of access</b> — authorized permissions are used outside their intended purpose.</li>
+            <li><b>Exfiltration or sabotage</b> — data leaves the organization, or systems are deliberately damaged.</li>
+            <li><b>Delayed discovery</b> — detection lags because no external "breach" signal was ever triggered.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> access to data outside someone's normal job function,
+          large downloads shortly before resignation, use of personal cloud storage for company files.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="ar10" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+              <g style="font-family:'IBM Plex Mono';font-size:9.5px;fill:var(--text)">
+                <rect x="10" y="76" width="140" height="46" style="fill:none;stroke:var(--green);stroke-width:1.3"/>
+                <text x="80" y="96" text-anchor="middle">Legitimate insider</text>
+                <text x="80" y="110" text-anchor="middle" style="fill:var(--muted);font-size:8px">valid credentials</text>
+                <line x1="150" y1="99" x2="190" y2="99" style="stroke:var(--green)" marker-end="url(#ar10)"/>
+                <rect x="195" y="76" width="130" height="46" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+                <text x="260" y="96" text-anchor="middle">Motive / lapse</text>
+                <text x="260" y="110" text-anchor="middle" style="fill:var(--muted);font-size:8px">intent or negligence</text>
+                <line x1="325" y1="99" x2="365" y2="99" style="stroke:var(--red)" marker-end="url(#ar10)"/>
+                <rect x="370" y="76" width="140" height="46" style="fill:none;stroke:var(--red);stroke-width:1.4"/>
+                <text x="440" y="96" text-anchor="middle" style="fill:var(--red)">Access misused</text>
+                <text x="440" y="110" text-anchor="middle" style="fill:var(--muted);font-size:8px">no perimeter alert</text>
+                <line x1="440" y1="122" x2="440" y2="156" style="stroke:var(--red)" marker-end="url(#ar10)"/>
+                <text x="440" y="176" text-anchor="middle" style="fill:var(--red);font-size:9px">Data leaves / systems damaged</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-cap">FIG. 10 — The absence of an external "break-in" is what makes insider activity hard to catch.</p>
+
+          <div class="video-slot" data-video="videos/explainer_insider_threat.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(255,176,32,.6)" data-density="0.24"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_insider_threat.mp4</span><span>04:05</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Least-privilege access, reviewed and revoked promptly on role change</li>
+            <li>User behavior analytics (UEBA) to flag access outside normal patterns</li>
+            <li>Data loss prevention (DLP) controls on sensitive exports</li>
+            <li>Clear, confidential reporting channels for concerning behavior</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Review your own access to a shared drive or SaaS tool: list every resource you can reach that you haven't touched in 90+ days — that gap is exactly what access reviews are meant to close.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================================================= -->
+<!-- CATEGORY F — SUPPLY CHAIN & EMERGING THREATS              -->
+<!-- ======================================================= -->
+<section id="supplychain" class="cat-block" style="padding-top:0; margin-bottom:0;">
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="num">F</span>
+      <div><h2>Supply Chain &amp; Emerging Threats</h2><p>The attacker skips you entirely and compromises something you already trust.</p></div>
+    </div>
+
+
+    <article class="attack" id="supply-chain" style="border-top:none; padding-top:0;">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(255,90,153,.85)" data-density="0.34"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6M8 8l-2-2a3 3 0 0 1 4-4l2 2M16 16l2 2a3 3 0 0 1-4 4l-2-2"/></svg>CASE-21 / Supply Chain & Emerging Threats</span><h2 style="font-size:1.8rem;">Supply Chain Attack</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-critical" style="position:static;">Frequency: Critical</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1195/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1195</span> &middot; Supply Chain Compromise</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">Rather than attacking a target directly, the attacker compromises a trusted third party first — a software vendor, an open-source package, a managed IT provider — and lets the victim's own update process deliver the malicious code for them.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Target selection</b> — the attacker identifies a vendor or dependency widely used by intended victims.</li>
+            <li><b>Upstream compromise</b> — the vendor's build system, package repository, or update server is breached.</li>
+            <li><b>Trusted delivery</b> — a tampered update or package is signed and distributed through the normal, trusted channel.</li>
+            <li><b>Downstream compromise</b> — every customer who installs the update unknowingly installs the attacker's payload.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> a routine software update behaving unexpectedly, a vendor disclosing a build-system breach, unexplained network activity right after a patch cycle.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 544 140" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arN21" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" style="fill:none;stroke:var(--muted);stroke-width:1.3"/>
+<text x="65.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Vendor targeted</text>
+<text x="65.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">widely used</text>
+<line x1="120" y1="55" x2="142" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN21)"/>
+<rect x="148" y="30" width="110" height="50" style="fill:none;stroke:var(--muted);stroke-width:1.3"/>
+<text x="203.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Build/update compromised</text>
+<text x="203.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">upstream</text>
+<line x1="258" y1="55" x2="280" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN21)"/>
+<rect x="286" y="30" width="110" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+<text x="341.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Trusted update pushed</text>
+<text x="341.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">looks legit</text>
+<line x1="396" y1="55" x2="418" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN21)"/>
+<rect x="424" y="30" width="110" height="50" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+<text x="479.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">All customers infected</text>
+<text x="479.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">downstream</text>
+</svg>
+          </div>
+          <p class="diagram-cap">FIG. 21 — Supply Chain Attack execution flow.</p>
+
+          <div class="video-slot" data-video="videos/explainer_supply_chain.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(255,90,153,.85)" data-density="0.28"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_supply_chain</span><</div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Software bill of materials (SBOM) and dependency provenance tracking</li>
+            <li>Code-signing verification before deployment</li>
+            <li>Vendor security assessments for critical suppliers</li>
+            <li>Network segmentation limiting blast radius of a trusted-update compromise</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Pick one open-source package your project depends on and check its supply-chain posture — SBOM published? signed releases? how many maintainers? <code>npm audit</code> or <code>pip-audit</code> is a good start.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="attack" id="watering-hole">
+      <div class="attack-banner">
+        <canvas data-rain="rgba(255,90,153,.7)" data-density="0.28"></canvas>
+        <div class="banner-label"><span class="tag mono"><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></svg>CASE-22 / Supply Chain & Emerging Threats</span><h2 style="font-size:1.8rem;">Watering Hole Attack</h2></div>
+      </div>
+      <div class="attack-head"><span class="sev sev-medium" style="position:static;">Frequency: Medium</span><a class="attck-badge" href="https://attack.mitre.org/techniques/T1189/" target="_blank" rel="noopener">MITRE ATT&amp;CK <span class="text-cyan">T1189</span> &middot; Drive-by Compromise</a></div>
+
+      <div class="attack-grid">
+        <div>
+          <p class="lede" style="max-width:none;">Instead of targeting victims directly, the attacker compromises a legitimate website the intended victims are known to visit regularly — then waits, like a predator at a watering hole, for the target to come to them.</p>
+
+          <h3 style="margin:34px 0 6px;" class="text-green">Execution chain</h3>
+          <ol class="steps">
+            <li><b>Profiling</b> — the attacker identifies websites frequently visited by the target group or industry.</li>
+            <li><b>Site compromise</b> — one of those trusted sites is breached and rigged with malicious code.</li>
+            <li><b>Passive wait</b> — the attacker waits for the intended victims to visit the site naturally.</li>
+            <li><b>Drive-by compromise</b> — visiting the page silently delivers malware through the victim's browser.</li>
+          </ol>
+
+          <div class="example-box"><b>Tell-tale sign:</b> malware infections clustering around visits to one specific, otherwise-legitimate website; unexpected script tags injected on a trusted page.</div>
+        </div>
+
+        <div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 544 140" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arN22" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" style="fill:var(--green)"/></marker></defs>
+<rect x="10" y="30" width="110" height="50" style="fill:none;stroke:var(--muted);stroke-width:1.3"/>
+<text x="65.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Trusted site chosen</text>
+<text x="65.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">frequented by target</text>
+<line x1="120" y1="55" x2="142" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN22)"/>
+<rect x="148" y="30" width="110" height="50" style="fill:none;stroke:var(--muted);stroke-width:1.3"/>
+<text x="203.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Site compromised</text>
+<text x="203.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">rigged</text>
+<line x1="258" y1="55" x2="280" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN22)"/>
+<rect x="286" y="30" width="110" height="50" style="fill:none;stroke:var(--violet);stroke-width:1.3"/>
+<text x="341.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Victim visits normally</text>
+<text x="341.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">no lure needed</text>
+<line x1="396" y1="55" x2="418" y2="55" style="stroke:var(--green);stroke-width:1.2" marker-end="url(#arN22)"/>
+<rect x="424" y="30" width="110" height="50" style="fill:none;stroke:var(--red);stroke-width:1.3"/>
+<text x="479.0" y="52" text-anchor="middle" style="fill:var(--text);font-family:'IBM Plex Mono';font-size:9.5px">Drive-by malware</text>
+<text x="479.0" y="68" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono';font-size:8px">delivered</text>
+</svg>
+          </div>
+          <p class="diagram-cap">FIG. 22 — Watering Hole Attack execution flow.</p>
+
+          <div class="video-slot" data-video="videos/explainer_watering_hole.mp4">
+            <div class="frame">
+              <canvas data-rain="rgba(255,90,153,.7)" data-density="0.22"></canvas>
+              <video playsinline preload="none"></video>
+              <div class="play">▶</div>
+            </div>
+            <div class="meta"><span>explainer_watering_hole</span></div>
+          </div>
+
+          <h3 style="margin:30px 0 10px;" class="text-green">Countermeasures</h3>
+          <ul class="tip-list">
+            <li>Browser isolation / sandboxing for higher-risk browsing</li>
+            <li>Keep browsers and plugins fully patched to reduce drive-by surface</li>
+            <li>Web content filtering with reputation-based blocking</li>
+            <li>Endpoint detection tuned for post-exploitation behavior, not just the initial file</li>
+          </ul>
+
+          <div class="lab-box">
+            <div class="lab-head">Try it yourself — safe &amp; legal</div>
+            <p>Check whether your organization's browser policy enables site isolation or a managed extension allow-list — the two controls that most directly blunt a watering-hole payload.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="mono">THREAT//INTEL — educational cybersecurity awareness dossier</div>
+    <a class="btn ghost" href="protection.html">See the full defense strategy →</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

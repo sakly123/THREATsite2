@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defense Strategy — THREAT</title>
+<meta name="description" content="The pillars of cybersecurity defense and a mitigation matrix mapped to each attack type.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+<nav class="topnav">
+  <div class="wrap bar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/insimplo.png" alt="Company logo">
+
+      <span class="dots"><span></span><span></span><span></span></span>
+      <b>THREAT</b><span class="text-muted">//</span><span>INTEL</span>
+    </div>
+    <button class="theme-toggle" aria-label="toggle light/dark theme">☀ Light</button>
+    <button class="navtoggle" aria-label="menu">☰ MENU</button>
+    <div class="navlinks">
+      <a href="index.html"><span class="idx">00</span>Home</a>
+      <a href="attacks.html"><span class="idx">01</span>Attacks</a>
+      <a href="attack-chains.html"><span class="idx">02</span>Chains</a>
+      <a href="protection.html"><span class="idx">03</span>Defense</a>
+      <a href="examples.html"><span class="idx">04</span>Case Files</a>
+      <a href="summary.html"><span class="idx">05</span>Findings</a>
+    </div>
+  </div>
+</nav>
+
+<header style="padding:70px 0 20px;">
+  <div class="wrap">
+    <div class="eyebrow red">Dossier 02</div>
+    <h1 style="font-size:clamp(2rem,4vw,3rem);">Defense Strategy</h1>
+    <p class="lede" style="margin-top:18px;">No single control stops a determined attacker. Real defense stacks
+    multiple layers — the principle known as <b>defense in depth</b>.</p>
+  </div>
+</header>
+
+<section style="padding-top:20px;">
+  <div class="wrap">
+    <div class="pillars">
+      <div class="pillar"><div class="icon mono">01</div><h3>Identity &amp; Access</h3><p>Multi-factor authentication, privilege management, unique passwords per service.</p></div>
+      <div class="pillar"><div class="icon mono">02</div><h3>Technical Hygiene</h3><p>Up-to-date patching, hardened configurations, exposure kept to the strict minimum.</p></div>
+      <div class="pillar"><div class="icon mono">03</div><h3>Detection</h3><p>Network and behavioral monitoring (EDR), centralized logs, anomaly-based alerting.</p></div>
+      <div class="pillar"><div class="icon mono">04</div><h3>Resilience</h3><p>Tested offline backups, network segmentation, a rehearsed incident-response plan.</p></div>
+      <div class="pillar"><div class="icon mono">05</div><h3>Human Factor</h3><p>Continuous training, phishing simulations, a blame-free reporting culture.</p></div>
+      <div class="pillar"><div class="icon mono">06</div><h3>Application Security</h3><p>Prepared statements, input validation, code review and regular penetration testing.</p></div>
+    </div>
+
+    <div class="section-head">
+      <div><div class="eyebrow">Cross-reference</div><h2>Attack → Mitigation Matrix</h2></div>
+      <p class="lede">All 22 case files, mapped to a priority control, a supporting control, and the signal
+      that should trigger a response.</p>
+    </div>
+
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead><tr><th>Attack</th><th>ATT&amp;CK ID</th><th>Priority control</th><th>Supporting control</th><th>Signal to monitor</th></tr></thead>
+        <tbody>
+          <tr><td class="text-green mono">Phishing</td><td class="mono">T1566</td><td>MFA on all sensitive accounts</td><td>SPF / DKIM / DMARC filtering</td><td>Clicks on unverified external links</td></tr>
+          <tr><td class="text-green mono">Social Engineering</td><td class="mono">T1598</td><td>Mandatory verification procedures</td><td>Regular training &amp; simulations</td><td>Urgent requests outside process</td></tr>
+          <tr><td class="text-green mono">Ransomware</td><td class="mono">T1486</td><td>Tested offline backups</td><td>Network segmentation</td><td>Abnormal disk / encryption activity</td></tr>
+          <tr><td class="text-green mono">Malware / Zero-Day</td><td class="mono">T1203</td><td>Fast patch management</td><td>Behavior-based detection (EDR)</td><td>Unknown processes / connections</td></tr>
+          <tr><td class="text-green mono">DDoS</td><td class="mono">T1498</td><td>Mitigation service (CDN / anycast)</td><td>Rate limiting</td><td>Traffic spike off normal profile</td></tr>
+          <tr><td class="text-green mono">Man-in-the-Middle</td><td class="mono">T1557</td><td>Strict HTTPS (HSTS) everywhere</td><td>VPN on public networks</td><td>Invalid certificate alerts</td></tr>
+          <tr><td class="text-green mono">SQL Injection</td><td class="mono">T1190</td><td>Prepared statements / secure ORM</td><td>Web application firewall (WAF)</td><td>Exposed SQL errors, odd queries</td></tr>
+          <tr><td class="text-green mono">Cross-Site Scripting</td><td class="mono">T1190</td><td>Context-aware output encoding</td><td>Strict Content-Security-Policy</td><td>Unexpected scripts in rendered pages</td></tr>
+          <tr><td class="text-green mono">Brute Force / Credential Stuffing</td><td class="mono">T1110</td><td>MFA + progressive lockout</td><td>Unique passwords via manager</td><td>Failed login bursts</td></tr>
+          <tr><td class="text-green mono">Insider Threat</td><td class="mono">T1078</td><td>Least-privilege access, reviewed often</td><td>User behavior analytics (UEBA)</td><td>Access outside normal role pattern</td></tr>
+          <tr><td class="text-green mono">Computer Virus</td><td class="mono">T1204.002</td><td>Up-to-date antivirus / heuristic scanning</td><td>File-integrity monitoring</td><td>Unexplained file growth or corruption</td></tr>
+          <tr><td class="text-green mono">Worm</td><td class="mono">T1210</td><td>Prompt patching of network services</td><td>Network segmentation</td><td>Network-wide slowdowns, scanning traffic</td></tr>
+          <tr><td class="text-green mono">Trojan Horse</td><td class="mono">T1204.002</td><td>Install only from verified sources</td><td>Application allow-listing</td><td>New background processes post-install</td></tr>
+          <tr><td class="text-green mono">Rootkit</td><td class="mono">T1014</td><td>Secure/measured boot integrity checks</td><td>Out-of-band forensic scanning</td><td>Security tools reporting "clean" despite other evidence</td></tr>
+          <tr><td class="text-green mono">Spyware / Keyloggers</td><td class="mono">T1056.001</td><td>Behavior-based endpoint protection</td><td>MFA to limit captured-credential value</td><td>Idle CPU/battery use, unfamiliar processes</td></tr>
+          <tr><td class="text-green mono">Botnet / C2</td><td class="mono">T1071</td><td>Egress filtering &amp; DNS monitoring</td><td>Traffic baselining for beaconing</td><td>Periodic outbound calls to one unfamiliar host</td></tr>
+          <tr><td class="text-green mono">Cryptojacking</td><td class="mono">T1496</td><td>Resource-usage monitoring &amp; alerting</td><td>Dependency scanning</td><td>Sustained CPU/GPU load with no matching activity</td></tr>
+          <tr><td class="text-green mono">IP Spoofing</td><td class="mono">n/a*</td><td>Ingress/egress filtering (BCP38)</td><td>Drop IP-based trust relationships</td><td>Replies routed to addresses that never asked</td></tr>
+          <tr><td class="text-green mono">DNS Spoofing / Cache Poisoning</td><td class="mono">T1557</td><td>DNSSEC validation</td><td>DNS-over-HTTPS/TLS</td><td>Lookups resolving to unfamiliar IP ranges</td></tr>
+          <tr><td class="text-green mono">Session Hijacking</td><td class="mono">T1539</td><td>Secure / HttpOnly / SameSite cookies</td><td>Short session lifetimes</td><td>Same account active from two locations at once</td></tr>
+          <tr><td class="text-green mono">Supply Chain Attack</td><td class="mono">T1195</td><td>SBOM &amp; dependency provenance tracking</td><td>Code-signing verification</td><td>Unexpected update behavior post-patch</td></tr>
+          <tr><td class="text-green mono">Watering Hole Attack</td><td class="mono">T1189</td><td>Browser isolation / sandboxing</td><td>Web content reputation filtering</td><td>Infections clustering around one trusted site</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede" style="margin-top:16px; font-size:.82rem;">* IP spoofing has no standalone Enterprise ATT&amp;CK technique — it's an enabling step, usually cited under
+    Network Denial of Service (T1498) or Adversary-in-the-Middle (T1557).</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="mono">THREAT//INTEL — educational cybersecurity awareness dossier</div>
+    <a class="btn ghost" href="examples.html">See the documented incidents →</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

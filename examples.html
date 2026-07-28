@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documented Incidents — THREAT</title>
+<meta name="description" content="Four real, public cybersecurity incidents, mapped back to the attack families they illustrate.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+<nav class="topnav">
+  <div class="wrap bar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/insimplo.png" alt="Company logo">
+
+      <span class="dots"><span></span><span></span><span></span></span>
+      <b>THREAT</b><span class="text-muted">//</span><span>INTEL</span>
+    </div>
+    <button class="theme-toggle" aria-label="toggle light/dark theme">☀ Light</button>
+    <button class="navtoggle" aria-label="menu">☰ MENU</button>
+    <div class="navlinks">
+      <a href="index.html"><span class="idx">00</span>Home</a>
+      <a href="attacks.html"><span class="idx">01</span>Attacks</a>
+      <a href="attack-chains.html"><span class="idx">02</span>Chains</a>
+      <a href="protection.html"><span class="idx">03</span>Defense</a>
+      <a href="examples.html"><span class="idx">04</span>Case Files</a>
+      <a href="summary.html"><span class="idx">05</span>Findings</a>
+    </div>
+  </div>
+</nav>
+
+<header style="padding:70px 0 20px;">
+  <div class="wrap">
+    <div class="eyebrow red">Dossier 03</div>
+    <h1 style="font-size:clamp(2rem,4vw,3rem);">Documented Incidents</h1>
+    <p class="lede" style="margin-top:18px;">Four public, extensively analyzed cases, referenced here strictly
+    for education, to show the real-world weight of the attack families covered in this dossier.</p>
+  </div>
+</header>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+
+    <div class="study">
+      <div><div class="year">2017</div><div class="vec">Ransomware · self-propagating worm</div></div>
+      <div>
+        <h3>WannaCry</h3>
+        <p>Within days, this ransomware spread to hundreds of thousands of machines across more than 150 countries
+        by exploiting a Windows file-sharing (SMB) vulnerability a patch already existed for. Unpatched systems —
+        including several public hospitals in the UK — were encrypted and rendered unusable, disrupting critical
+        services.</p>
+        <div style="margin-top:14px;"><span class="badge">Available patch not applied</span><span class="badge">Automatic network propagation</span></div>
+      </div>
+    </div>
+
+    <div class="study">
+      <div><div class="year">2016</div><div class="vec">DDoS · IoT botnet</div></div>
+      <div>
+        <h3>Mirai Botnet</h3>
+        <p>Tens of thousands of poorly secured connected devices — cameras, routers — often left with factory-default
+        credentials, were hijacked to flood a major DNS provider. The result was a temporary outage of numerous
+        popular web services across the United States.</p>
+        <div style="margin-top:14px;"><span class="badge">Default credentials</span><span class="badge">Unsecured IoT devices</span></div>
+      </div>
+    </div>
+
+    <div class="study">
+      <div><div class="year">2017</div><div class="vec">Application vulnerability</div></div>
+      <div>
+        <h3>Equifax Data Breach</h3>
+        <p>A known vulnerability in a web framework the company used had gone unpatched for months after a fix
+        was published. Its exploitation exposed sensitive personal data belonging to a very large number of
+        American consumers.</p>
+        <div style="margin-top:14px;"><span class="badge">Known vulnerability, unpatched</span><span class="badge">Personal data exposure</span></div>
+      </div>
+    </div>
+
+    <div class="study">
+      <div><div class="year">2021</div><div class="vec">Ransomware · compromised credentials</div></div>
+      <div>
+        <h3>Colonial Pipeline</h3>
+        <p>A compromised password, reused on a VPN account without multi-factor authentication, gave a
+        ransomware group access to this US pipeline operator's network. The company proactively shut down
+        operations as a precaution, disrupting fuel supply along the US East Coast.</p>
+        <div style="margin-top:14px;"><span class="badge">No MFA</span><span class="badge">Password reuse</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="mono">THREAT//INTEL — educational cybersecurity awareness dossier</div>
+    <a class="btn ghost" href="summary.html">Read the key findings →</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
