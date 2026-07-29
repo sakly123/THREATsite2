@@ -486,9 +486,16 @@
    .lab-box .lab-head::before{ content:"⧉"; font-size:1rem; }
    .lab-box p{ font-size:.88rem; color:var(--muted); }
    .lab-box p b{ color:var(--text); }
+   
    .brand-logo{
-    position:fixed; top:12px; left:24px; z-index:70;
-    height:44px; width:auto; object-fit:contain;
+    position:fixed; top:6px; left:20px; z-index:70;
+    height:62px; width:auto; object-fit:contain;
     filter:drop-shadow(0 2px 8px rgba(0,0,0,.35));
   }
-  @media (max-width:860px){ .brand-logo{ height:32px; top:9px; left:16px; } .brand{ margin-left:48px; } }
+  .logo-light{ display:none; }
+  html[data-theme="light"] .logo-dark{ display:none; }
+  html[data-theme="light"] .logo-light{ display:block; }
+  @media (max-width:860px){ .brand-logo{ height:40px; top:8px; left:16px; } .brand{ margin-left:56px; } }
+  
+  .topnav .bar{ display:flex; align-items:center; justify-content:space-between; height:62px; }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:.98rem; letter-spacing:.03em; margin-left:84px; }
